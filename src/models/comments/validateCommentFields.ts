@@ -1,7 +1,8 @@
 import { Comment } from "@/types";
 import { ERROR_MESSAGES } from "./errorConstants";
 
-export const MAX_LENGTH = 500; // Maximum length for comment content
+export const MAX_COMMENT_LENGTH = 500;
+const MAX_AUTHOR_NAME_LENGTH = 100;
 
 /**
  * Validates required comment fields
@@ -18,16 +19,16 @@ export function validateCommentFields(comment: Comment & { ID?: string }, requir
         throw new Error(`${ERROR_MESSAGES.MISSING_REQUIRED_FIELDS}: ${missingFields.join(", ")}`);
     }
 
-    if (comment.content && comment.content.length > MAX_LENGTH) {
-        throw new Error(`${ERROR_MESSAGES.CONTENT_TOO_LONG} of ${MAX_LENGTH} characters`);
+    if (comment.content && comment.content.length > MAX_COMMENT_LENGTH) {
+        throw new Error(`${ERROR_MESSAGES.CONTENT_TOO_LONG} of ${MAX_COMMENT_LENGTH} characters`);
     }
 
     if (comment.content && comment.content.trim().length === 0) {
         throw new Error(ERROR_MESSAGES.CONTENT_EMPTY);
     }
 
-    if (comment.author && comment.author.length > 100) {
-        throw new Error(`${ERROR_MESSAGES.AUTHOR_NAME_TOO_LONG} of 100 characters`);
+    if (comment.author && comment.author.length > MAX_AUTHOR_NAME_LENGTH) {
+        throw new Error(`${ERROR_MESSAGES.AUTHOR_NAME_TOO_LONG} of ${MAX_AUTHOR_NAME_LENGTH} characters`);
     }
 
     // Basic XSS prevention - reject script tags

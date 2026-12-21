@@ -9,7 +9,7 @@ import { Sizes } from "@/models/viewports";
 interface viewportContextInterface {
     viewportSize: Sizes;
 }
-
+const RESIZE_THROTTLE_MS = 200;
 const ViewportContext = createContext({} as viewportContextInterface);
 
 const getDeviceConfig = (width: number): Sizes => {
@@ -32,7 +32,7 @@ const ViewportProvider: FC<{ children: ReactNode }> = ({ children }) => {
     useEffect(() => {
         const calcInnerWidth = throttle(function () {
             setViewportSize(getDeviceConfig(window.innerWidth));
-        }, 200);
+        }, RESIZE_THROTTLE_MS);
 
         window.addEventListener("resize", calcInnerWidth);
 

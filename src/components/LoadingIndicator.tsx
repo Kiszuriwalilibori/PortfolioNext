@@ -14,6 +14,8 @@ type LoadingIndicatorProps = {
     centeredInParent?: boolean;
 };
 
+const SPINNER_ANIMATION_DURATION = "1.4s";
+
 export default function LoadingIndicator({ open = true, prompt = "Ładowanie...", size = 120, centeredInParent = false }: LoadingIndicatorProps) {
     const theme = useTheme();
 
@@ -51,7 +53,7 @@ export default function LoadingIndicator({ open = true, prompt = "Ładowanie..."
                     sx={{
                         position: "absolute",
                         color: "transparent",
-                        animationDuration: "1.4s",
+                        animationDuration: SPINNER_ANIMATION_DURATION,
                         "& .MuiCircularProgress-circle": {
                             strokeLinecap: "round",
                             stroke: "url(#mui-spinner-gradient)",

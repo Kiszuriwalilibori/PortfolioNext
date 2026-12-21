@@ -7,7 +7,7 @@ import Modal from "@/components/modal";
 import ActionButton from "@/components/common/ActionButton/ActionButton";
 import { useCommentsMutation } from "@/hooks/useCommentsMutation";
 import { useComment, useMessage, useMicrophone, useSpeech } from "@/hooks";
-import { MAX_LENGTH } from "@/models/comments/validateCommentFields";
+import { MAX_COMMENT_LENGTH } from "@/models/comments/validateCommentFields";
 import { Comment, Project, ModalProps } from "@/types";
 import { validateAndSubmitComment } from "../AddComment/utils";
 import { ButtonsStack, CharacterCounter, CommentTextField } from "./Comments.style";
@@ -122,7 +122,7 @@ export const CommentEditorDialog = (props: Props) => {
                         error={Boolean(commentError)}
                         helperText={commentError ?? " "}
                         aria-invalid={Boolean(commentError)}
-                        slotProps={{ htmlInput: { maxLength: MAX_LENGTH } }}
+                        slotProps={{ htmlInput: { maxLength: MAX_COMMENT_LENGTH } }}
                         onKeyDown={(event: React.KeyboardEvent<HTMLDivElement>) => {
                             if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
                                 event.preventDefault();
@@ -140,7 +140,7 @@ export const CommentEditorDialog = (props: Props) => {
                         }}
                     />
                     <CharacterCounter>
-                        {comment.length}/{MAX_LENGTH}
+                        {comment.length}/{MAX_COMMENT_LENGTH}
                     </CharacterCounter>
                     {isSubmitting && <LoadingIndicator open centeredInParent prompt={isEditing ? "Updating..." : "Posting..."} size={80} />}
                 </>
