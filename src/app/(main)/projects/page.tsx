@@ -46,7 +46,7 @@ export default function Projects() {
                             <ProjectSortSwitch>
                                 <ProjectSortControls>
                                     <Typography id="projects-sort-label" component="span" className="sort-label">
-                                        Sort projects by:
+                                        Sort projects by category:
                                     </Typography>
                                     <Typography component="span" className={!sortByCategory ? "active" : undefined}>
                                         Alphabetical
