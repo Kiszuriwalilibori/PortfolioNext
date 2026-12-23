@@ -1,17 +1,19 @@
 {
     "aboutme": [
-        { "item": "Jestem web developerem z zamiłowania, acz nie z wykształcenia." },
         {
-            "item": "Front-endu uczę się we własnym zakresie, z materiałów dostępnych w sieci, acz całkiem niedawno zdobyłem tytuł Technika Informatyka i ukończyłem kurs CISCO."
+            "item": "I'm a web developer by passion rather than by formal education."
         },
         {
-            "item": "Fascynacja programowaniem narodziła się z czystej ciekawości otaczającego nas internetowego świata oraz chęci zdobycia choćby cząstki wiedzy na temat jego funkcjonowania.Chciałem też coś zmienić w życiu, a zawsze byłem dobry z przedmiotów ścisłych."
+            "item": "I taught myself front-end development using resources available online. More recently, I also qualified as an IT technician and completed a CISCO course."
         },
         {
-            "item": "Aktualnie utrzymuję się z dorywczych zleceń różnego rodzaju. Interesują mnie raczej mechanizmy działania stron niż ich wygląd. Wolę ciemne i nasycone kolory (biorę na klatę oskarżenia o jarmarczność) niż klasyczny biurowy layout, ale nie mam problemu z dostosowaniem się do wymagań zleceniodawcy."
+            "item": "My interest in programming began with simple curiosity about the digital world around us and a desire to understand, at least in part, how it works. I also wanted to make a change in my life, and I've always been good at science and mathematics."
         },
         {
-            "item": " W wolnych chwilach, jeśli pogoda dopisuje jeżdżę na rowerze po okolicznych lasach. Kiedy mam więcej czasu, po Puszczy Białowieskiej. Kiedy indziej słucham muzyki na kolumnach, które sam zbudowałem (przetworniki Usher). Robię całkiem dobre nalewki, którymi delektuję się wraz z rodziną i przyjaciółmi. Nieźle gotuję. Mam pojęcie o historii."
+            "item": "I currently make a living from various freelance projects. I'm more interested in how websites work than in how they look. I prefer dark, rich colours (I'm ready to accept accusations of having questionable taste) over conventional corporate layouts, but I'm perfectly comfortable adapting to a client's requirements."
+        },
+        {
+            "item": "In my free time, when the weather is good, I enjoy cycling through the nearby forests — and, when I have more time, through the Białowieża Forest. I also listen to music on speakers I've built myself, using Usher drivers. I make pretty good homemade liqueurs, which I enjoy sharing with family and friends. I'm a decent cook, and I have a good knowledge of history."
         }
     ]
 }

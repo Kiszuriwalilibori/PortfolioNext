@@ -19,7 +19,7 @@ export const CONTACTS = [
     },
     {
         ID: "github",
-        text: "Github",
+        text: "GitHub",
         link: "https://github.com/Kiszuriwalilibori",
         alias: "Kiszuriwalilibori",
     },

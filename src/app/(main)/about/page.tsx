@@ -16,12 +16,18 @@ export default function About() {
                 <div className="aboutme__content">
                     <div className="wrapper">
                         <h2 className="sr-only">Introduction</h2>
-                        <p> I am front-end developer in love with React and its ecosystem.</p>
-                        <p>I used to learn front-end on my own from web resources, however quite recently earned a degree as an IT Technician and completed one of CISCO courses.</p>
-                        <p>Currently, do make my living by doing small freelance orders.I am available for hire and open to any ideas of cooperation.</p>
+                        <p>I am a front-end developer with a passion for React and its ecosystem.</p>
+                        <p>I taught myself front-end development using online resources. More recently, I qualified as an IT technician and completed one of Cisco&apos;s courses.</p>
+                        <p>
+                            I currently make a living from freelance projects. I am more interested in how websites work than in how they look. I prefer dark, rich colours (and I am prepared to accept accusations of questionable taste) to conventional corporate layouts, but I have no problem
+                            adapting to a client&apos;s requirements.
+                        </p>
 
                         <hr className="aboutmeBreak"></hr>
-                        <p>In my spare time, if the weather permits, I take my bike and ride through the surrounding forests. Having more time do visit Białowieża Forest. Cooling off at home usually means listening to the music through loudspeakers I have constructed it myself.</p>
+                        <p>
+                            In my spare time, weather permitting, I enjoy cycling through the nearby forests. When I have more time, I head to the Białowieża Forest. At home, I enjoy listening to music through loudspeakers I built myself using Usher drivers. I also make homemade liqueurs, which I
+                            enjoy sharing with family and friends. I am a decent cook and have a good knowledge of history.
+                        </p>
                     </div>
                 </div>
             </section>

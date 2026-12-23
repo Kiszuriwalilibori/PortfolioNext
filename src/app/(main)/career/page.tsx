@@ -11,14 +11,14 @@ import { NotFound } from "@/components/common/NotFound/NotFound";
 
 function Career() {
     if (!career || career.length === 0) {
-        return <NotFound message="Nie znaleziono historii zatrudnienia." />;
+        return <NotFound message="No employment history found." />;
     }
     const ID = useId();
 
     return (
         <section className="jobs">
             <div className="leading-image-mobile leading-image-mobile--career" />
-            <article className="jobs__content" aria-label=" details about author's jobs">
+            <article className="jobs__content" aria-label="Details of the author's work experience">
                 <div className="container">
                     <PageTitle title="Jobs" isWhite />
                     <Timeline>

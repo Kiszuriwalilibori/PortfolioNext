@@ -16,7 +16,7 @@ type LoadingIndicatorProps = {
 
 const SPINNER_ANIMATION_DURATION = "1.4s";
 
-export default function LoadingIndicator({ open = true, prompt = "Ładowanie...", size = 120, centeredInParent = false }: LoadingIndicatorProps) {
+export default function LoadingIndicator({ open = true, prompt = "Loading...", size = 120, centeredInParent = false }: LoadingIndicatorProps) {
     const theme = useTheme();
 
     return (

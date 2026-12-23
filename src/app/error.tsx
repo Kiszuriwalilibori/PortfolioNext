@@ -30,24 +30,24 @@ export default function Error({ error, reset }: ErrorProps) {
                 </Typography>
 
                 <Typography component="h1" variant="h5">
-                    Coś poszło nie tak
+                    Something Went Wrong
                 </Typography>
 
-                <Typography color="text.secondary">Wystąpił nieznany błąd. Spróbuj jeszcze raz albo wróć do strony głównej.</Typography>
+                <Typography color="text.secondary">An unexpected error occurred. Please try again or return to the home page.</Typography>
 
                 {error.digest && (
                     <Typography variant="caption" color="text.secondary">
-                        Identyfikator błędu: {error.digest}
+                        Error ID: {error.digest}
                     </Typography>
                 )}
 
                 <ErrorActions>
                     <Button variant="contained" onClick={reset}>
-                        Spróbuj ponownie
+                        Try Again
                     </Button>
 
                     <Button component={Link} href="/" variant="outlined">
-                        Powrót do strony głównej
+                        Back to Home
                     </Button>
                 </ErrorActions>
             </ErrorContent>

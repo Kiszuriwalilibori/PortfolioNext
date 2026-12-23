@@ -40,7 +40,7 @@ const SingleProject = ({ project }: { project: Project }) => {
                 </ProjectAccordionHeader>
 
                 <ProjectAccordionDetails id={`project-${slug}-content`}>
-                    <article className="project" aria-label={"informations about project " + title}>
+                    <article className="project" aria-label={"Information about the project " + title}>
                         <div className="project__data">
                             <Typography variant="subtitle2" component="h4" gutterBottom>
                                 {description}

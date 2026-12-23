@@ -74,7 +74,7 @@ export default async function ProjectDetails({ params }: { params: Promise<{ pro
 
     const project = ProjectUtils.getProjectBySlug(projects, projectSlug);
     if (!project) {
-        return <NotFound message={`Nie znaleziono projektu ${projectSlug}.`} />;
+        return <NotFound message={`Project ${projectSlug} not found.`} />;
     }
 
     return (

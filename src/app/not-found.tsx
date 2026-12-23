@@ -16,14 +16,14 @@ export default function NotFound() {
                 </Typography>
 
                 <Typography component="h1" variant="h5">
-                    Nie znaleziono strony
+                    Page Not Found
                 </Typography>
 
-                <Typography color="text.secondary">Strona, której szukasz, nie istnieje lub została przeniesiona.</Typography>
+                <Typography color="text.secondary">The page you&apos;re looking for doesn&apos;t exist or may have been moved.</Typography>
 
                 <NotFoundActions>
                     <Button component={Link} href="/" variant="contained">
-                        Wróć na stronę główną
+                        Back to Home
                     </Button>
                 </NotFoundActions>
             </NotFoundContent>

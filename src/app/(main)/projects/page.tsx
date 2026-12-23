@@ -39,7 +39,7 @@ export default function Projects() {
 
                     <ProjectSearchField type="search" label="Search projects" placeholder="Search by project name" value={searchQuery} onChange={event => searchHandler(event.target.value)} fullWidth />
                     {isEmptyState ? (
-                        <NotFound message="Nie znaleziono projektów dla wybranych filtrów" />
+                        <NotFound message="No projects match the selected filters." />
                     ) : (
                         <>
                             <ProjectCategoryLegend />

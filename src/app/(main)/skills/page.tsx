@@ -20,7 +20,7 @@ const headings: Record<SkillLevel, string> = {
 
 export default function Skills() {
     if (!skills) {
-        return <NotFound message="Nie znaleziono umiejętności." />;
+        return <NotFound message="No skills found." />;
     }
 
     const ID = useId();

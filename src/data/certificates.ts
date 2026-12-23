@@ -24,7 +24,7 @@ export const certificates = [
         link: "https://machconsulting.pl/",
     },
     {
-        name: "Technical translator (english to polish, chemistry)",
+        name: "Technical Translator (English to Polish, Chemistry).",
         operator: "Polish Federation of Engineering Associations",
         isProfessional: true,
         link: "https://not.org.pl/",
@@ -49,7 +49,7 @@ export const certificates = [
         link: "https://www.bsigroup.com/pl-PL/",
     },
     {
-        name: "Driving Licence B category",
+        name: "Category B Driving Licence",
         operator: "City Hall of Warsaw",
         isProfessional: false,
         link: "https://um.warszawa.pl/",

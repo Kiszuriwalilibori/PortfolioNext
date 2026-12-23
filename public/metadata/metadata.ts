@@ -55,16 +55,16 @@ export const metadata: {
 } = {
     about: createPageMetadata("about", {
         title: "About me",
-        description: "Basic informations about author, the details are covered on the other pages.",
+        description: "Basic information about the author. More details are available on the other pages.",
     }),
     skills: createPageMetadata("skills", {
         title: "Skills",
-        description: "Acquired skills, gained certificates, graduated schools, completed trainings and other educational events",
+        description: "Technical skills, certifications, education, completed training courses, and other learning experiences.",
         keywords: ["skills"],
     }),
     career: createPageMetadata("career", {
         title: "Career",
-        description: "The abbreviated history of employment, with short characteristic of job and tasks.",
+        description: "A brief overview of my professional experience, including the roles I have held and the responsibilities I have undertaken.",
         keywords: ["career", "work experience"],
         openGraph: {
             description: "The abbreviated history of employment, with short characteristic of job and tasks.", // Override empty description
@@ -72,7 +72,7 @@ export const metadata: {
     }),
     projects: createPageMetadata("projects", {
         title: "Projects",
-        description: "The list and brief descriptions of projects I have completed and working on currently.",
+        description: "A list of projects I have completed or am currently working on.",
         keywords: ["projects", "work experience"],
     }),
     contact: createPageMetadata("contact", {

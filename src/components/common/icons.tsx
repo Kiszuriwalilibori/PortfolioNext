@@ -7,12 +7,12 @@ import React from "react";
 
 export const Icons: { [key: string]: JSX.Element } = {
     email: <FontAwesomeIcon icon={faEnvelope} aria-label="Send an email to author" />,
-    facebook: <FontAwesomeIcon icon={faFacebook} aria-label="Find aythor on facebook" />,
-    github: <FontAwesomeIcon icon={faGithub} aria-label="Click to see the git hub repository of the project" />,
+    facebook: <FontAwesomeIcon icon={faFacebook} aria-label="Find author on Facebook" />,
+    github: <FontAwesomeIcon icon={faGithub} aria-label="Click to see the GitHub repository of the project" />,
     linkedin: <FontAwesomeIcon icon={faLinkedin} aria-label="Find author on LinkedIn" />,
     live: <FontAwesomeIcon icon={faGlobe} aria-label="Click to see live version of the project" />,
     send: <FontAwesomeIcon icon={faPaperPlane} aria-label="Go to project details page" />,
-    cv: <FontAwesomeIcon icon={faFileDownload} aria-label="Downolad CV" />,
+    cv: <FontAwesomeIcon icon={faFileDownload} aria-label="Download CV" />,
     close: <FontAwesomeIcon icon={faXmark} aria-label="close" style={{ margin: "0 auto" }} size="1x" />,
     forward: <FontAwesomeIcon icon={faForward} aria-label="next" />,
     backward: <FontAwesomeIcon icon={faBackward} aria-label="previous" />,

@@ -38,7 +38,7 @@ const useSpeech = (createComment: (text: string) => void): SpeechHook => {
         };
         recognitionRef.current.onend = () => setListening(false);
         recognitionRef.current.onerror = (event: SpeechRecognitionErrorEvent) => {
-            showMessage.error(`Błąd rozpoznawania mowy: ${event.error}`);
+            showMessage.error(`Speech recognition error: ${event.error}`);
             setListening(false);
         };
     }
@@ -64,3 +64,4 @@ const useSpeech = (createComment: (text: string) => void): SpeechHook => {
 };
 
 export default useSpeech;
+// todo
