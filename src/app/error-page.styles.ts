@@ -1,0 +1,29 @@
+import Stack from "@mui/material/Stack";
+import { styled, type SxProps, type Theme } from "@mui/material/styles";
+
+export const errorPageStyles = {
+    page: {
+        minHeight: "70vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        px: 3,
+        py: 8,
+        textAlign: "center",
+        bgcolor: "common.white",
+        width: "100%",
+    },
+
+    code: {
+        color: "primary.main",
+        fontSize: "clamp(64px, 12vw, 100px)",
+        fontWeight: 700,
+        lineHeight: 1,
+    },
+} satisfies Record<string, SxProps<Theme>>;
+
+export const ErrorPageContent = styled(Stack)(({ theme }) => ({
+    alignItems: "center",
+    gap: theme.spacing(3),
+    maxWidth: 520,
+}));
