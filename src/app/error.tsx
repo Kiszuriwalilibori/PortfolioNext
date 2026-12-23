@@ -43,7 +43,7 @@ export default function Error({ error, reset }: ErrorProps) {
 
                 <ErrorActions>
                     <Button variant="contained" onClick={reset}>
-                        Sprobuj ponownie
+                        Spróbuj ponownie
                     </Button>
 
                     <Button component={Link} href="/" variant="outlined">

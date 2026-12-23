@@ -6,11 +6,11 @@ export const projects: Project[] = [
         title: "Cookbook",
         slug: "cookbook",
         description: "A kind of culinary recipes page or blog",
-        story: "Cooking is my hobby. I do it on daily basis for 2-3 persons, and decided to share some of my best experience with the world. Initially I used to make notes in my cahier. Some later had it in Excell file.And later, when Excel hit a wall, I relied on my front-end experience. Cooking is unimaginable fun. But writing about cooking is the Himalayas.",
+        story: "Cooking is my hobby. I do it on daily basis for 2-3 persons, and decided to share some of my best experience with the world. Initially, I made notes in my notebook. Some later had it in Excel file.And later, when Excel hit a wall, I relied on my front-end experience. Cooking is unimaginable fun. But writing about cooking is the Himalayas.",
         longDescription: [
             " That is my second job with Next.js and the Vercel hosting platform, first with Sanity, and greatest one developed so far",
             " It is coded with 15.x Next.js version and React 19 version",
-            " Users can browse recipes and filter them with the following criterias:name, kitchen (in a sense of geografic origin), products, labels, and dietary issues",
+            " Users can browse recipes and filter them with the following criteria: name, kitchen (in a sense of geografic origin), products, labels, and dietary issues",
             " Users are also welcome to leave comments, which are validated agains abusive content with PERSPECTIVE",
             " Registered (Google account requested) users have more options - for example, are authorised to leave private notes an mark as favorite",
         ],
@@ -25,7 +25,7 @@ export const projects: Project[] = [
         title: "PortfolioNext",
         slug: "portfolio-next",
         description: "The most and only current portfolio",
-        story: "Every human work can bear the footprints of its creator. In this case, it is also true. Have you seen other portfolios of mine? Dance, music, and so on. Now you've got something really different. Why? Many headhunters felt that the previous ones were over-individuated. So, here you have something calm, official, and almost toneless, which should satisfy everyone. Let'ss call it a bridge portfolio - it is a bridge between headhunters and me.",
+        story: "Every human work can bear the footprints of its creator. In this case, it is also true. Have you seen other portfolios of mine? Dance, music, and so on. Now you've got something really different. Why? Many headhunters felt that the previous ones were over-individuated. So, here you have something calm, official, and almost toneless, which should satisfy everyone. Let's call it a bridge portfolio - it is a bridge between headhunters and me.",
         longDescription: [
             " That is my first job with Next.js and the Vercel hosting platform.",
             " It is coded with 13.x Next.js version, but I decided to leave experimental features aside for a moment.",

@@ -21,7 +21,7 @@ export default function About() {
                         <p>Currently, do make my living by doing small freelance orders.I am available for hire and open to any ideas of cooperation.</p>
 
                         <hr className="aboutmeBreak"></hr>
-                        <p>In my spare time, if the weather permits, I take my bike and and ride through the surrounding forests. Having more time do visit Białowieża Forest. Cooling off at home usually means listening to the music through loudspeakers I have constructed it myself.</p>
+                        <p>In my spare time, if the weather permits, I take my bike and ride through the surrounding forests. Having more time do visit Białowieża Forest. Cooling off at home usually means listening to the music through loudspeakers I have constructed it myself.</p>
                     </div>
                 </div>
             </section>

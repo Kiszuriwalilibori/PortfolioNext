@@ -107,4 +107,11 @@ export const navigationTogglerSx: SystemStyleObject<Theme> = {
     "&:hover": {
         bgcolor: "primary.dark",
     },
+    '&[aria-expanded="true"]': {
+        bgcolor: "primary.main",
+    },
+
+    '&[aria-expanded="true"]:hover': {
+        bgcolor: "primary.main",
+    },
 };
