@@ -9,7 +9,7 @@ import { NotFoundActions, NotFoundContent, notFoundStyles } from "./not-found.st
 
 export default function NotFound() {
     return (
-        <Box component="main" sx={notFoundStyles.page}>
+        <Box component="main" id="main-content" tabIndex={-1} sx={notFoundStyles.page}>
             <NotFoundContent>
                 <Typography component="p" sx={notFoundStyles.code}>
                     404

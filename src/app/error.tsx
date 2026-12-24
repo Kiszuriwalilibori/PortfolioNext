@@ -23,7 +23,7 @@ export default function Error({ error, reset }: ErrorProps) {
     }, [error]);
 
     return (
-        <Box component="main" role="alert" sx={errorStyles.page}>
+        <Box component="main" id="main-content" tabIndex={-1} role="alert" sx={errorStyles.page}>
             <ErrorContent>
                 <Typography component="p" sx={errorStyles.code}>
                     500

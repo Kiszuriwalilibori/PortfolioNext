@@ -19,6 +19,7 @@ const fonts = Noto_Sans({ subsets: ["latin"], weight: ["200", "300", "400", "500
 import SnackbarProviderWrapper from "@/components/common/SnackBarClientProvider";
 
 import LoggedUserClient from "@/components/LoggedUser/LoggedUserClient";
+import SkipLink from "@/components/common/SkipLink";
 
 export async function generateMetadata() {
     const headerList = headers();
@@ -44,8 +45,8 @@ export default function RootLayout({
         <html lang="en">
             <AppRouterCacheProvider>
                 <ThemeProvider theme={theme}>
-                    {/* <FirebaseAuthContextProvider> */}
                     <body className={fonts.className}>
+                        <SkipLink />
                         <div id="snackbar-container" style={{ position: "absolute", width: "100%", zIndex: 9999 }} />
                         <SnackbarProviderWrapper>
                             <MenuVisibilityContextProvider>
@@ -56,7 +57,6 @@ export default function RootLayout({
                         </SnackbarProviderWrapper>
                         {gaId && validId && <GoogleAnalytics gaId={gaId} />}
                     </body>
-                    {/* </FirebaseAuthContextProvider> */}
                 </ThemeProvider>
             </AppRouterCacheProvider>
         </html>
