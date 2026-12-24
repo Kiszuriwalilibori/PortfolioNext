@@ -16,7 +16,7 @@ export const projects: Project[] = [
         ],
         live: "https://cook-book-inky.vercel.app/",
         github: "https://github.com/Kiszuriwalilibori/CookBook",
-        features: ["react", "next", "firebase", "material-ui", "next", "SSR", "typescript", "Sanity", "GoogleOAuth"],
+        features: ["react", "firebase", "material-ui", "next", "SSR", "typescript", "Sanity", "GoogleOAuth"],
         category: "A",
         slides: ["/images/project_images/cookbook1.jpg", "/images/project_images/cookbook2.png"],
     },

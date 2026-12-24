@@ -13,7 +13,7 @@ const useSpeech = (createComment: (text: string) => void): SpeechHook => {
     const [transcript, setTranscript] = useState<string | undefined>(undefined);
     const [listening, setListening] = useState<boolean>(false);
     const showMessage = useMessage();
-    const recognitionRef = useRef<SpeechRecognition | null>(null);
+    const recognitionRef = useRef<typeof SpeechRecognition | null>(null);
     const isClient = typeof window !== "undefined";
 
     const SpeechRecognition = isClient ? window.SpeechRecognition || window.webkitSpeechRecognition : null;

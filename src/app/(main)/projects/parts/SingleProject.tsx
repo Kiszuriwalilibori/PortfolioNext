@@ -26,7 +26,7 @@ const SingleProject = ({ project }: { project: Project }) => {
     const { description, title, features, slides, slug, category } = project;
 
     const ID = useId();
-    const sortedFeatures = features.sort(ProjectUtils.sortFeatures);
+    const sortedFeatures = [...new Set(features)].sort(ProjectUtils.sortFeatures);
 
     return (
         <ProjectPaper elevation={1}>
