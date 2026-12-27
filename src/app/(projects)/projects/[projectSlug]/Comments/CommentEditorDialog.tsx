@@ -30,7 +30,7 @@ export const CommentEditorDialog = (props: Props) => {
     const { isOpen, onClose, author, authorEmail, project, ID, initialComment = INITIAL_COMMENT, commentId, isEditing = false } = props;
     const [commentError, setCommentError] = useState<string | null>(null);
     const { comment, createComment, clearComment } = useComment(initialComment);
-    const { toggleListening, listening, isSpeechRecognitionSupported } = useSpeech(createComment);
+    const { toggleListening, isListening, isSpeechRecognitionSupported } = useSpeech(createComment);
     const { hasMicrophone, microphonePermission } = useMicrophone();
     const { saveComment, isSubmitting } = useCommentsMutation({
         projectID: ID,
@@ -152,20 +152,9 @@ export const CommentEditorDialog = (props: Props) => {
             }
             actions={
                 <ButtonsStack direction="row" justifyContent="center" alignItems="center" spacing={2} id="Buttons stack">
-                    <MicrophoneButton listening={listening} onClick={toggleListening} disabled={!isSpeechRecognitionSupported || !hasMicrophone || microphonePermission !== "granted"} />
-                    {/* <ActionButton
-                        variant="cancel"
-                        icon="/icons/cancel.svg"
-                        label="Cancel"
-                        onClick={() => {
-                            createComment(isEditing ? initialComment : "");
-                            setCommentError(null);
-                        }}
-                        disabled={isEditing ? comment === initialComment : !comment}
-                    /> */}
-
+                    <MicrophoneButton listening={isListening} onClick={toggleListening} disabled={!isSpeechRecognitionSupported || !hasMicrophone || microphonePermission !== "granted"} />
                     <ActionButton variant="cancel" icon="/icons/cancel.svg" label="Cancel" onClick={handleCancel} />
-                    <ActionButton variant="save" icon="/icons/save.svg" label={isEditing ? "Save" : "Post"} onClick={handleSubmit} /*onClick={() => validateAndSubmitComment(comment, handleSaveComment, handleInvalidComment, handleError)}*/ disabled={comment === initialComment || isSubmitting} />
+                    <ActionButton variant="save" icon="/icons/save.svg" label={isEditing ? "Save" : "Post"} onClick={handleSubmit} disabled={comment === initialComment || isSubmitting} />
                 </ButtonsStack>
             }
         />
@@ -173,6 +162,6 @@ export const CommentEditorDialog = (props: Props) => {
 };
 
 export default CommentEditorDialog;
-// todo powinno być raczej isListening
+
 //todo dziwnie zachowuje się modaldodawaniakomentarza kiedy zmniejszamy ekran, to jest kiedy  włączamy dolny pasek z console logiem.
 // zastanowić sie czy jest sens miać handleInvalidcomment i handleerror osobno

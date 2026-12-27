@@ -6,14 +6,14 @@ import { useMessage } from "@/hooks";
 interface SpeechHook {
     isSpeechRecognitionSupported: boolean;
     toggleListening: () => void;
-    listening: boolean;
+    isListening: boolean;
 }
 
 const useSpeech = (createComment: (text: string) => void): SpeechHook => {
     const [transcript, setTranscript] = useState<string | undefined>(undefined);
-    const [listening, setListening] = useState<boolean>(false);
+    const [isListening, setIsListening] = useState<boolean>(false);
     const showMessage = useMessage();
-    const recognitionRef = useRef<typeof SpeechRecognition | null>(null);
+    const recognitionRef = useRef<SpeechRecognition | null>(null);
     const isClient = typeof window !== "undefined";
 
     const SpeechRecognition = isClient ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
@@ -22,7 +22,7 @@ const useSpeech = (createComment: (text: string) => void): SpeechHook => {
         return {
             isSpeechRecognitionSupported: false,
             toggleListening: () => {},
-            listening: false,
+            isListening: false,
         };
     }
 
@@ -36,21 +36,21 @@ const useSpeech = (createComment: (text: string) => void): SpeechHook => {
             const text = event.results[0][0].transcript;
             setTranscript(text);
         };
-        recognitionRef.current.onend = () => setListening(false);
+        recognitionRef.current.onend = () => setIsListening(false);
         recognitionRef.current.onerror = (event: SpeechRecognitionErrorEvent) => {
             showMessage.error(`Speech recognition error: ${event.error}`);
-            setListening(false);
+            setIsListening(false);
         };
     }
 
     const toggleListening = () => {
         if (recognitionRef.current) {
-            if (listening) {
-                setListening(false);
+            if (isListening) {
+                setIsListening(false);
                 recognitionRef.current.stop();
                 createComment(transcript || "");
             } else {
-                setListening(true);
+                setIsListening(true);
                 recognitionRef.current.start();
             }
         }
@@ -59,9 +59,8 @@ const useSpeech = (createComment: (text: string) => void): SpeechHook => {
     return {
         isSpeechRecognitionSupported: true,
         toggleListening,
-        listening,
+        isListening: isListening,
     };
 };
 
 export default useSpeech;
-// todo
