@@ -67,6 +67,11 @@ export const CommentEditorDialog = (props: Props) => {
         showMessage.warning("Your comment was not published due to potentially toxic or abusive content.");
     }, [showMessage]);
 
+    const handleCancel = useCallback(() => {
+        createComment(isEditing ? initialComment : INITIAL_COMMENT);
+        setCommentError(null);
+        onClose();
+    }, [createComment, isEditing, initialComment, onClose]);
     const handleSaveComment = useCallback(async () => {
         if (!comment.trim()) {
             handleError("Comment cannot be empty");
@@ -148,7 +153,7 @@ export const CommentEditorDialog = (props: Props) => {
             actions={
                 <ButtonsStack direction="row" justifyContent="center" alignItems="center" spacing={2} id="Buttons stack">
                     <MicrophoneButton listening={listening} onClick={toggleListening} disabled={!isSpeechRecognitionSupported || !hasMicrophone || microphonePermission !== "granted"} />
-                    <ActionButton
+                    {/* <ActionButton
                         variant="cancel"
                         icon="/icons/cancel.svg"
                         label="Cancel"
@@ -157,7 +162,9 @@ export const CommentEditorDialog = (props: Props) => {
                             setCommentError(null);
                         }}
                         disabled={isEditing ? comment === initialComment : !comment}
-                    />
+                    /> */}
+
+                    <ActionButton variant="cancel" icon="/icons/cancel.svg" label="Cancel" onClick={handleCancel} />
                     <ActionButton variant="save" icon="/icons/save.svg" label={isEditing ? "Save" : "Post"} onClick={handleSubmit} /*onClick={() => validateAndSubmitComment(comment, handleSaveComment, handleInvalidComment, handleError)}*/ disabled={comment === initialComment || isSubmitting} />
                 </ButtonsStack>
             }
