@@ -72,6 +72,7 @@ import { CommentsStack } from "./Comments.style";
 import LoadingIndicator from "@/components/LoadingIndicator";
 import { useDelayedCondition } from "@/hooks/useDelayedCondition";
 import CommentsEmptyState from "./CommentEmptyState";
+import { retryButtonSx, retryStatusSx } from "./Comments.styles";
 
 interface Props {
     projectID: Project["ID"];
@@ -103,8 +104,12 @@ export default function Comments({ projectID, title }: Props) {
                     Unable to load comments for project {title}
                 </Typography>
 
-                <Button type="button" variant="contained" onClick={() => void mutate()} disabled={isValidating} sx={{ minHeight: 44 }}>
-                    {isValidating ? "Retrying..." : "Try again"}
+                <Button type="button" variant="contained" onClick={() => void mutate()} disabled={isValidating} sx={retryButtonSx}>
+                    {isValidating && (
+                        <Typography component="p" variant="body2" role="status" aria-live="polite" aria-atomic="true" sx={retryStatusSx}>
+                            Retrying...
+                        </Typography>
+                    )}
                 </Button>
             </section>
         );
