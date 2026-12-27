@@ -1,20 +1,18 @@
 import "./globals.css";
 import "@/styles/style.css";
+import "@fontsource-variable/noto-sans";
 
 import Navigation from "@/components/navigation/Navigation";
 import { MenuVisibilityContextProvider } from "@/contexts";
 import { Pages } from "@/models/pages";
 import { headers } from "next/headers";
 import { metadata } from "../../public/metadata/metadata";
-import { Noto_Sans } from "next/font/google";
 import theme from "@/themes/theme";
 import { ThemeProvider } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 
 import { isValidGaId } from "@/lib/gtag";
 import { GoogleAnalytics } from "@next/third-parties/google";
-
-const fonts = Noto_Sans({ subsets: ["latin"], weight: ["200", "300", "400", "500", "600", "700"] });
 
 import SnackbarProviderWrapper from "@/components/common/SnackBarClientProvider";
 
@@ -45,7 +43,7 @@ export default function RootLayout({
         <html lang="en">
             <AppRouterCacheProvider>
                 <ThemeProvider theme={theme}>
-                    <body className={fonts.className}>
+                    <body>
                         <SkipLink />
                         <div id="snackbar-container" style={{ position: "absolute", width: "100%", zIndex: 9999 }} />
                         <SnackbarProviderWrapper>
