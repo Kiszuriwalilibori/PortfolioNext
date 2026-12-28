@@ -49,38 +49,10 @@ const CommentEditorHarness = ({ initialComment = "", isEditing = false }: TestHa
                 Open comment editor
             </button>
 
-            <CommentEditorDialog isOpen={isOpen} onClose={() => setIsOpen(false)} author="Test Author" authorEmail="test@example.com" project="Test Project" ID="test-project-id" initialComment={initialComment} isEditing={isEditing} />
+            <CommentEditorDialog isOpen={isOpen} onClose={() => setIsOpen(false)} project="Test Project" ID="test-project-id" initialComment={initialComment} isEditing={isEditing} />
         </ThemeProvider>
     );
 };
-
-// const getCommentDialog = (isEditing = false) => {
-//     const title = screen.getByText(isEditing ? "Edit Comment" : "Add a Comment", { exact: true });
-
-//     const dialog = title.closest<HTMLElement>('[role="dialog"][aria-modal="true"]');
-
-//     if (!dialog) {
-//         throw new Error("Comment dialog was not found");
-//     }
-
-//     return dialog;
-// };
-
-// const openDialog = async (user: ReturnType<typeof userEvent.setup>, isEditing = false) => {
-//     const opener = screen.getByTestId("open-comment-editor");
-
-//     await user.click(opener);
-
-//     await waitFor(() => {
-//         expect(getCommentDialog(isEditing)).toBeVisible();
-//     });
-// };
-
-// const expectDialogClosed = async (isEditing = false) => {
-//     await waitFor(() => {
-//         expect(getCommentDialog(isEditing)).not.toBeVisible();
-//     });
-// };
 
 describe("CommentEditorDialog", () => {
     it("renders dialog when open is true", () => {

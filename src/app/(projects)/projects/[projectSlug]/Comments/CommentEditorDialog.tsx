@@ -1,5 +1,4 @@
 "use client";
-// import Button from "@mui/material/Button";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Box } from "@mui/material";
@@ -15,9 +14,7 @@ import LoadingIndicator from "@/components/LoadingIndicator";
 import MicrophoneButton from "./MicropohoneButton";
 
 interface Props extends Omit<ModalProps, "title"> {
-    author: Comment["author"];
     project: Project["title"];
-    authorEmail: Comment["authorEmail"];
     ID: Project["ID"];
     initialComment?: Comment["content"];
     commentId?: Comment["ID"];
@@ -27,7 +24,7 @@ interface Props extends Omit<ModalProps, "title"> {
 const INITIAL_COMMENT = "" as Comment["content"];
 
 export const CommentEditorDialog = (props: Props) => {
-    const { isOpen, onClose, author, authorEmail, project, ID, initialComment = INITIAL_COMMENT, commentId, isEditing = false } = props;
+    const { isOpen, onClose, project, ID, initialComment = INITIAL_COMMENT, commentId, isEditing = false } = props;
     const [commentError, setCommentError] = useState<string | null>(null);
     const { comment, createComment, clearComment } = useComment(initialComment);
     const { toggleListening, isListening, isSpeechRecognitionSupported } = useSpeech(createComment);
@@ -79,15 +76,12 @@ export const CommentEditorDialog = (props: Props) => {
         }
 
         const commentData = {
-            author,
             active: true,
             content: comment,
-            authorEmail,
             project,
             projectID: ID,
             created: Date.now(),
         };
-
         try {
             await saveComment(commentData);
 
@@ -97,7 +91,7 @@ export const CommentEditorDialog = (props: Props) => {
         } catch (error) {
             handleError(error instanceof Error ? error.message : "Unknown error");
         }
-    }, [comment, author, authorEmail, project, ID, saveComment, clearComment, onClose, handleError, handleSuccess]);
+    }, [comment, project, ID, saveComment, clearComment, onClose, handleError, handleSuccess]);
 
     const handleSubmit = useCallback(() => {
         void validateAndSubmitComment(comment, handleSaveComment, handleInvalidComment, handleError);

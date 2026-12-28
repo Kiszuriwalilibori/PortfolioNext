@@ -8,12 +8,17 @@ import { CommentsUtils } from "@/models/comments";
 export async function addComment(request: NextRequest) {
     try {
         const decodedToken = await CommentsUtils.verifyUserToken(request);
+
         const comment: Comment = await request.json();
         CommentsUtils.validateCommentFields(comment, false);
-        CommentsUtils.verifyCommentOwnership(comment.authorEmail, decodedToken.email);
-        await CommentsUtils.hasRecentComment(db, comment);
+
+        if (!decodedToken.email) {
+            throw new Error("User email is required");
+        }
+
+        await CommentsUtils.hasRecentComment(db, comment.projectID, decodedToken.email);
         const docRef = await adminDb.collection("comments").add({
-            author: comment.author,
+            author: decodedToken.name || "Anonymous",
             active: comment.active,
             content: comment.content,
             created: Date.now(),

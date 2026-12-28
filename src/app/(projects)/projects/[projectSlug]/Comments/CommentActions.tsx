@@ -6,8 +6,7 @@ import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions } 
 import { useCommentsMutation } from "@/hooks/useCommentsMutation";
 
 import { useBoolean, useMessage } from "@/hooks";
-import { useFirebaseAuth } from "@/contexts";
-import { Comment, Project } from "@/types";
+import { PublicComment, Project } from "@/types";
 import Icons from "@icons";
 import { Actions, EditButton, RemoveButton } from "./Comments.style";
 import { CommentEditorDialog } from "./CommentEditorDialog";
@@ -15,13 +14,12 @@ import LoadingIndicator from "@/components/LoadingIndicator";
 import ActionButton from "@/components/common/ActionButton/ActionButton";
 
 interface Props {
-    comment: Comment;
+    comment: PublicComment;
     projectID: Project["ID"];
     projectTitle: Project["title"];
 }
 
 const CommentActions = ({ comment, projectID, projectTitle }: Props) => {
-    const { user, isLogged } = useFirebaseAuth();
     const [isModalOpen, openModal, closeModal] = useBoolean(false);
     const [isConfirmOpen, openConfirm, closeConfirm] = useBoolean(false);
     const router = useRouter();
@@ -29,8 +27,7 @@ const CommentActions = ({ comment, projectID, projectTitle }: Props) => {
     const { deleteComment, isSubmitting } = useCommentsMutation({
         projectID,
     });
-
-    const isCommentAuthorLoggedIn = isLogged && user && user.uid === comment.userId;
+    const isCommentAuthorLoggedIn = comment.isOwner;
     const handleError = useCallback(
         (message: string) => {
             showMessage.error("Error: " + message);
@@ -74,7 +71,7 @@ const CommentActions = ({ comment, projectID, projectTitle }: Props) => {
             <EditButton id="edit-button" aria-label="edit comment" onClick={handleEditComment}>
                 {Icons.edit}
             </EditButton>
-            {isModalOpen && user && <CommentEditorDialog isOpen={isModalOpen} onClose={closeModal} author={comment.author} authorEmail={comment.authorEmail} project={projectTitle} ID={projectID} initialComment={comment.content} commentId={comment.ID} isEditing={true} />}
+            {isModalOpen && <CommentEditorDialog isOpen={isModalOpen} onClose={closeModal} project={projectTitle} ID={projectID} initialComment={comment.content} commentId={comment.ID} isEditing={true} />}
             {isCommentAuthorLoggedIn && (
                 <Dialog open={isConfirmOpen} onClose={closeConfirm} aria-labelledby="confirm-delete-dialog-title" aria-describedby="confirm-delete-dialog-description" disableScrollLock>
                     <DialogTitle id="confirm-delete-dialog-title">Confirm Delete</DialogTitle>
@@ -94,5 +91,3 @@ const CommentActions = ({ comment, projectID, projectTitle }: Props) => {
 };
 
 export default CommentActions;
-
-// todo cancel powinien też wychodzić z modala z zamknięciem

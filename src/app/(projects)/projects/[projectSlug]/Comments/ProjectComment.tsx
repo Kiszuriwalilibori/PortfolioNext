@@ -1,10 +1,9 @@
 import { formatDistanceToNow } from "date-fns";
-import { Comment, Project } from "@/types";
+import { PublicComment, Project } from "@/types";
 import CommentActions from "./CommentActions";
-import Gravatar from "./Gravatar";
 import { Author, CommentBox, CommentDivider, CommentPaper, CommentTypography, SummaryStack, When } from "./Comments.style";
 interface Props {
-    comment: Comment;
+    comment: PublicComment;
     projectID: Project["ID"];
     projectTitle: Project["title"];
 }
@@ -14,7 +13,6 @@ export const ProjectComment = (props: Props) => {
     return (
         <CommentPaper>
             <SummaryStack spacing={1} direction="row">
-                <Gravatar authorEmail={comment.authorEmail} />
                 <Author id="Author">{comment.author}</Author>
                 <When id="When">
                     {formatDistanceToNow(new Date(comment.created), {

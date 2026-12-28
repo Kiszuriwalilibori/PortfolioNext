@@ -11,18 +11,24 @@ import { ERROR_MESSAGES } from "./errorConstants";
  */
 export async function verifyUserToken(request: NextRequest) {
     const auth = getAuth(getFirebaseAdminApp());
-    const token = request.headers.get("authorization")?.split("Bearer ")[1];
+    const authorization = request.headers.get("authorization");
+    const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
 
     if (!token) {
         throw new Error(ERROR_MESSAGES.NO_TOKEN_PROVIDED);
     }
 
     try {
-        return await auth.verifyIdToken(token);
+        return await auth.verifyIdToken(token, true);
     } catch (error) {
         if (error instanceof Error && error.message.includes("auth/id-token-expired")) {
             throw new Error(ERROR_MESSAGES.TOKEN_EXPIRED);
         }
+
+        if (error instanceof Error && error.message.includes("auth/id-token-revoked")) {
+            throw new Error(ERROR_MESSAGES.TOKEN_REVOKED);
+        }
+
         throw new Error(ERROR_MESSAGES.INVALID_TOKEN);
     }
 }

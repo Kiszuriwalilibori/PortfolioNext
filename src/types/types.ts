@@ -111,5 +111,7 @@ export interface ModalProps {
     actions?: React.ReactNode;
     content?: React.ReactNode;
 }
-
+export type PublicComment = Omit<Comment, "authorEmail" | "userId"> & {
+    isOwner: boolean;
+};
 // todo userId?: string;tak musi być póki są starek komentarze bez tego pola. Potem wywalić

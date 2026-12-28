@@ -4,17 +4,22 @@ import { ERROR_MESSAGES } from "./errorConstants";
 export const MAX_COMMENT_LENGTH = 500;
 const MAX_AUTHOR_NAME_LENGTH = 100;
 
-/**
- * Validates required comment fields
- * @param comment - The comment object to validate
- * @param requireId - Whether ID field is required (for updates)
- * @throws {Error} - Throws error if required fields are missing
- */
-export function validateCommentFields(comment: Comment & { ID?: string }, requireId: boolean = false) {
-    const requiredFields = ["projectID", "content", "author", "authorEmail"];
-    if (requireId) requiredFields.push("ID");
+// /**
+//  * Validates required comment fields
+//  * @param comment - The comment object to validate
+//  * @param requireId - Whether ID field is required (for updates)
+//  * @throws {Error} - Throws error if required fields are missing
+//  */
+
+export function validateCommentFields(comment: Partial<Comment> & { ID?: string }, requireId: boolean = false) {
+    const requiredFields = ["projectID", "content"];
+
+    if (requireId) {
+        requiredFields.push("ID");
+    }
 
     const missingFields = requiredFields.filter(field => !comment[field as keyof typeof comment]);
+
     if (missingFields.length > 0) {
         throw new Error(`${ERROR_MESSAGES.MISSING_REQUIRED_FIELDS}: ${missingFields.join(", ")}`);
     }

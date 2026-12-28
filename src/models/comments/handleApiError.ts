@@ -23,7 +23,7 @@ export function handleApiError(error: unknown): NextResponse {
     if (errorMessage === ERROR_MESSAGES.NO_TOKEN_PROVIDED || errorMessage === ERROR_MESSAGES.TOKEN_EXPIRED || errorMessage === ERROR_MESSAGES.INVALID_TOKEN || errorMessage === ERROR_MESSAGES.TOKEN_REVOKED || errorMessage === ERROR_MESSAGES.USER_EMAIL_REQUIRED) {
         return NextResponse.json({ error: `Unauthorized: ${errorMessage}` }, { status: 401 });
     }
-    if (errorMessage.includes(ERROR_MESSAGES.FORBIDDEN_MODIFY_ONLY_OWN) || errorMessage.includes(ERROR_MESSAGES.FORBIDDEN_GENERAL)) {
+    if (errorMessage.includes(ERROR_MESSAGES.FORBIDDEN_MODIFY_ONLY_OWN) || errorMessage.includes(ERROR_MESSAGES.FORBIDDEN_GENERAL) || errorMessage.includes("This comment has no owner")) {
         return NextResponse.json({ error: errorMessage }, { status: 403 });
     }
     if (errorMessage === ERROR_MESSAGES.COMMENT_NOT_FOUND) {

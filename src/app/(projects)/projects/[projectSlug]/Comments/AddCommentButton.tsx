@@ -34,7 +34,7 @@ export const AddCommentButton = (props: Props) => {
             <CommentsButton disableFocusRipple variant="contained" onClick={handleLeaveACommentClick} id="add-comment-button" aria-label="Leave a comment on the project">
                 Leave a comment
             </CommentsButton>
-            {isModalOpen && user && <CommentEditorDialog isOpen={isModalOpen} onClose={closeModal} author={user.displayName || "Anonymous"} authorEmail={user.email || ""} project={title} ID={ID} />}
+            {isModalOpen && user && <CommentEditorDialog isOpen={isModalOpen} onClose={closeModal} project={title} ID={ID} />}
         </>
     );
 };

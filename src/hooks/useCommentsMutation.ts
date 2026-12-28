@@ -30,7 +30,11 @@ export function useCommentsMutation({ projectID, isEditing = false, commentId }:
     }, []);
 
     const saveComment = useCallback(
-        async (commentData: Omit<Comment, "ID"> & { ID?: Comment["ID"] }) => {
+        async (
+            commentData: Omit<Comment, "ID" | "author" | "authorEmail" | "userId"> & {
+                ID?: Comment["ID"];
+            }
+        ) => {
             if (isSubmitting) {
                 throw new Error("Comment is already being submitted");
             }
@@ -52,8 +56,7 @@ export function useCommentsMutation({ projectID, isEditing = false, commentId }:
                     throw new Error(error || `Failed to ${isEditing ? "update" : "submit"} comment`);
                 }
 
-                await mutate(`/api/comments?projectID=${projectID}`);
-
+                await mutate(key => Array.isArray(key) && key[0] === `/api/comments?projectID=${projectID}`);
                 return true;
             } finally {
                 setIsSubmitting(false);
@@ -83,8 +86,7 @@ export function useCommentsMutation({ projectID, isEditing = false, commentId }:
                     const { error } = await response.json();
                     throw new Error(error || "Failed to remove comment");
                 }
-
-                await mutate(`/api/comments?projectID=${projectID}`);
+                await mutate(key => Array.isArray(key) && key[0] === `/api/comments?projectID=${projectID}`);
             } finally {
                 setIsSubmitting(false);
             }
