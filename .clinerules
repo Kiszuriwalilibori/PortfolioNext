@@ -1,0 +1,330 @@
+# PortfolioNext — Project Rules
+
+## 1. Project Context
+
+This repository is a personal portfolio application built with:
+
+- Next.js 15 (App Router)
+- React 19
+- TypeScript (strict mode)
+- Material UI 6 (MUI)
+- Emotion
+- Firebase Client SDK and Firebase Admin SDK
+- SWR 2
+- Jest and React Testing Library
+
+The application uses a centralized MUI theme and custom design tokens.
+
+### General principles
+
+1. Treat the existing repository as the source of truth for architecture, naming conventions and implementation patterns.
+2. Before introducing a new abstraction, inspect existing components, hooks, utilities and services for reusable solutions.
+3. Prefer incremental changes over unnecessary refactoring.
+4. Preserve existing functionality, accessibility, responsive behavior and visual consistency.
+5. Do not introduce new dependencies without explicit approval.
+6. Do not assume that a standard Next.js convention is already implemented in this project.
+7. Do not duplicate existing functionality or introduce parallel architectural solutions without a compelling reason.
+8. When existing implementations conflict, identify the inconsistency before extending either approach.
+
+## 2. Next.js 15 — App Router
+
+### Server and Client Components
+
+- Server Components are the default.
+- Use `"use client"` only when client-side functionality is necessary.
+- Keep Client Components as close as possible to the interactive elements that require them.
+- Avoid converting entire pages or layouts into Client Components unnecessarily.
+- Keep data fetching on the server when client-side interactivity is not required.
+- Do not pass non-serializable values across Server/Client Component boundaries.
+
+### Asynchronous APIs
+
+In Next.js 15, dynamic APIs are asynchronous.
+
+Always await:
+
+- `params`
+- `searchParams`
+- `cookies()`
+- `headers()`
+
+Do not access `params` or `searchParams` synchronously.
+
+Example:
+
+```tsx
+interface PageProps {
+    params: Promise<{ slug: string }>;
+}
+
+export default async function Page({ params }: PageProps) {
+    const { slug } = await params;
+
+    return <div>{slug}</div>;
+}
+```
+
+### Routing and rendering
+
+- Follow the existing App Router directory structure.
+- Use `loading.tsx`, `error.tsx`, `not-found.tsx` and route-level error handling where appropriate.
+- Avoid unnecessary client-side navigation or data fetching when Next.js server capabilities are sufficient.
+- Keep route handlers focused on HTTP handling and delegate business logic to appropriate modules.
+
+## 3. React and Component Architecture
+
+### Component design
+
+- Components should have one clear responsibility.
+- Prefer small, composable components over large components with multiple unrelated responsibilities.
+- Separate business logic from presentation when it improves readability, reuse or testability.
+- Avoid premature abstraction. Do not create generic components for one-off use cases without a clear benefit.
+- Keep component APIs explicit and strongly typed.
+- Avoid unnecessary state and effects.
+
+### React hooks
+
+- Follow the Rules of Hooks.
+- Do not use effects to derive values that can be calculated during rendering.
+- Avoid effects for event-driven operations that can be handled directly in event handlers.
+- Use `useMemo` and `useCallback` when there is a measurable or identifiable benefit, not automatically.
+- Clean up subscriptions, event listeners, timers and other external resources.
+
+### State management
+
+- Use local React state for component-specific UI state.
+- Use context only when state genuinely needs to be shared across a component subtree.
+- Avoid introducing global state management libraries without an architectural justification.
+- Do not use React Context as a replacement for server-side data access or a data-fetching strategy.
+
+## 4. Material UI 6 and Emotion
+
+### Styling conventions
+
+- Use the existing theme defined in `src/themes/theme.ts`.
+- Prefer theme tokens over hardcoded colors, spacing and typography values.
+- Use `sx` for component-specific styling.
+- Use `styled()` when styles are complex, reusable or benefit from component-level encapsulation.
+- Avoid duplicating styles already defined in the theme or shared style modules.
+- Preserve the existing design system and responsive behavior.
+
+### Theme
+
+- Extend the existing theme instead of creating independent theme configurations.
+- Use existing palette, typography, breakpoint and design-token definitions.
+- Do not introduce arbitrary colors or typography variants when an existing token can be reused.
+- New reusable design tokens should be added to the appropriate centralized module.
+
+### MUI components
+
+- Follow the installed MUI version and its APIs.
+- Avoid deprecated components and APIs.
+- Use the appropriate Grid implementation supported by the installed version.
+- Import icons individually or through the project's configured `@icons` alias.
+- Avoid importing entire icon collections.
+
+### SSR and hydration
+
+- Ensure components render consistently on the server and client.
+- Avoid accessing `window`, `document`, `localStorage` or other browser APIs during server rendering.
+- Handle `useMediaQuery` and other environment-dependent functionality with appropriate SSR considerations.
+- Avoid hydration mismatches caused by environment-dependent rendering.
+
+## 5. Firebase Architecture and Security
+
+### SDK separation
+
+The project uses two Firebase environments:
+
+**Client SDK**
+
+- Located under `src/fbase/`.
+- Uses Firebase Client SDK modules.
+- Intended for browser-side functionality.
+- Configuration values exposed to the browser must use `NEXT_PUBLIC_` variables.
+
+**Admin SDK**
+
+- Uses `firebase-admin`.
+- Must remain server-side.
+- Intended for privileged operations, authentication administration and server-side Firestore access.
+- Must never be imported into Client Components or browser-accessible modules.
+
+### Security
+
+- Never expose private keys, service account credentials or other server secrets.
+- Never use `NEXT_PUBLIC_` for sensitive credentials.
+- Validate and authorize requests before performing privileged operations.
+- Do not rely exclusively on client-side authorization.
+- Treat all external input as untrusted.
+- Handle missing Firebase configuration explicitly.
+- Avoid initializing Firebase repeatedly.
+
+### Architecture
+
+- Before modifying Firebase initialization, inspect all existing initialization modules and their consumers.
+- Do not introduce additional Firebase initialization modules without architectural justification.
+- Keep authentication, database access and business logic appropriately separated.
+- Avoid coupling UI components directly to low-level Firebase implementation details when an existing hook or service provides the required functionality.
+
+## 6. SWR and Data Management
+
+- Follow the existing SWR implementation patterns.
+- Use deterministic cache keys.
+- Use `null` as the key when required parameters are unavailable.
+- Avoid unnecessary network requests and duplicate fetching.
+- Implement appropriate loading, error and empty states.
+- Use `mutate` when necessary to synchronize cached data after mutations.
+- Prefer targeted cache updates or revalidation over unnecessary global cache invalidation.
+- Keep fetching and mutation logic separate from presentation when appropriate.
+- Do not introduce SWR where server-side data fetching is more suitable.
+
+### Type safety
+
+- Define explicit types for fetched data and mutation results.
+- Avoid unsafe assumptions about external data structures.
+- Validate data received from external services when necessary.
+- Do not treat Firestore documents as automatically type-safe.
+
+## 7. TypeScript
+
+- Maintain strict TypeScript compatibility.
+- Avoid `any`. Prefer explicit interfaces, types, generics and `unknown` with appropriate narrowing.
+- Do not use type assertions to bypass genuine type errors.
+- Avoid `@ts-ignore`.
+- `@ts-expect-error` is acceptable only when there is a documented, intentional reason and the expected error is understood.
+- Define explicit types for component props, function arguments and return values where they improve clarity.
+- Avoid unnecessary type duplication.
+- Prefer reusing existing domain types.
+
+## 8. Accessibility (WCAG)
+
+Accessibility is a core requirement of PortfolioNext.
+
+- Follow WCAG 2.2 AA principles.
+- Use semantic HTML elements.
+- Ensure all interactive elements are keyboard accessible.
+- Maintain visible and sufficiently distinguishable focus indicators.
+- Provide accessible names for buttons and controls.
+- Use appropriate ARIA attributes only when native HTML semantics are insufficient.
+- Associate form controls with their labels.
+- Provide meaningful alternative text for informative images.
+- Ensure sufficient color contrast.
+- Respect reduced-motion preferences.
+- Do not communicate information through color alone.
+- Preserve accessibility when modifying responsive layouts or interactive components.
+
+Do not remove existing accessibility features as part of visual refactoring.
+
+## 9. Code Quality and Conventions
+
+### General rules
+
+Follow the Clean Code principles
+Use latest React features wherever it brings value
+
+### Naming
+
+Follow existing repository conventions.
+
+General guidelines:
+
+- React components: `PascalCase`.
+- Custom hooks: `useCamelCase`.
+- Functions and variables: `camelCase`.
+- Constants: use naming appropriate to their role.
+- Types and interfaces: `PascalCase`.
+
+### File organization
+
+- Keep related functionality together.
+- Follow the existing directory structure.
+- Avoid creating unnecessary folders or abstraction layers.
+- Reuse existing shared components, hooks, utilities and styles.
+- Keep page-specific code close to the page unless reuse justifies extraction.
+
+### Formatting
+
+Follow the repository's existing formatting conventions and configuration.
+
+Do not introduce a new formatting standard or install additional formatting tools without approval.
+
+## 10. Error Handling and Resilience
+
+- Handle expected errors explicitly.
+- Do not silently swallow exceptions.
+- Avoid exposing internal errors, credentials or sensitive implementation details to users.
+- Provide meaningful fallback UI where appropriate.
+- Distinguish between expected application states and unexpected failures.
+- Use appropriate Next.js error boundaries and HTTP status codes.
+- Ensure missing optional configuration does not unnecessarily break unrelated application routes.
+- Avoid broad `try/catch` blocks that hide programming errors.
+
+## 11. Testing and Verification
+
+### Tests
+
+- Add or update tests when introducing or modifying non-trivial functionality.
+- Prefer testing observable behavior rather than implementation details.
+- Use the existing Jest and React Testing Library setup.
+- Cover relevant success cases, error cases and edge conditions.
+- Do not modify or remove existing tests merely to make them pass.
+
+### Verification workflow
+
+After completing changes:
+
+1. Run TypeScript verification:
+
+    `npx tsc --noEmit`
+
+2. Run ESLint:
+
+    `npm run lint`
+
+3. Run relevant tests when functionality or behavior has changed:
+
+    `npm test -- --runInBand`
+
+4. For significant changes, verify the production build:
+
+    `npm run build`
+
+If a command is unavailable or fails because of an existing configuration issue, report it explicitly.
+
+Fix errors introduced by the changes before reporting completion.
+
+Do not claim that verification succeeded unless the commands were actually executed successfully.
+
+## 12. Agent Workflow
+
+Before modifying code:
+
+1. Inspect the relevant implementation and its dependencies.
+2. Understand the existing architecture and data flow.
+3. Identify potential side effects and regression risks.
+4. Prefer the smallest change that correctly solves the problem.
+
+During implementation:
+
+1. Preserve existing conventions.
+2. Avoid unrelated modifications.
+3. Do not duplicate existing functionality.
+4. Do not introduce dependencies without approval.
+5. Keep changes focused and maintainable.
+
+After implementation:
+
+1. Review the changes for correctness and consistency.
+2. Run appropriate verification commands.
+3. Report modified files and the purpose of each change.
+4. Report tests and checks actually performed.
+5. Explicitly identify remaining issues or limitations.
+
+### Important restrictions
+
+- Do not perform broad architectural refactoring without explicit approval.
+- Do not remove existing functionality without understanding its purpose.
+- Do not change public interfaces unnecessarily.
+- Do not invent project conventions or assume undocumented behavior.
+- When uncertain about an architectural decision, inspect existing implementations before introducing a new approach.

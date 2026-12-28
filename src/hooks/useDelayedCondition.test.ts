@@ -1,18 +1,18 @@
 import { act, renderHook } from "@testing-library/react";
-
 import useDelayedCondition from "./useDelayedCondition";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 describe("useDelayedCondition", () => {
     const delay = 1000;
     const duration = 1000;
 
     beforeEach(() => {
-        jest.useFakeTimers();
+        vi.useFakeTimers();
     });
 
     afterEach(() => {
-        jest.clearAllTimers();
-        jest.useRealTimers();
+        vi.clearAllTimers();
+        vi.useRealTimers();
     });
 
     it("does not become true before delay", () => {
@@ -23,7 +23,7 @@ describe("useDelayedCondition", () => {
         expect(result.current).toBe(false);
 
         act(() => {
-            jest.advanceTimersByTime(delay - 1);
+            vi.advanceTimersByTime(delay - 1);
         });
 
         expect(result.current).toBe(false);
@@ -35,7 +35,7 @@ describe("useDelayedCondition", () => {
         });
 
         act(() => {
-            jest.advanceTimersByTime(delay);
+            vi.advanceTimersByTime(delay);
         });
 
         expect(result.current).toBe(true);
@@ -47,13 +47,13 @@ describe("useDelayedCondition", () => {
         });
 
         act(() => {
-            jest.advanceTimersByTime(delay / 2);
+            vi.advanceTimersByTime(delay / 2);
         });
 
         rerender({ condition: false });
 
         act(() => {
-            jest.advanceTimersByTime(delay + duration);
+            vi.advanceTimersByTime(delay + duration);
         });
 
         expect(result.current).toBe(false);
@@ -65,7 +65,7 @@ describe("useDelayedCondition", () => {
         });
 
         act(() => {
-            jest.advanceTimersByTime(delay);
+            vi.advanceTimersByTime(delay);
         });
 
         expect(result.current).toBe(true);
@@ -73,13 +73,13 @@ describe("useDelayedCondition", () => {
         rerender({ condition: false });
 
         act(() => {
-            jest.advanceTimersByTime(duration - 1);
+            vi.advanceTimersByTime(duration - 1);
         });
 
         expect(result.current).toBe(true);
 
         act(() => {
-            jest.advanceTimersByTime(1);
+            vi.advanceTimersByTime(1);
         });
 
         expect(result.current).toBe(false);
@@ -91,7 +91,7 @@ describe("useDelayedCondition", () => {
         });
 
         act(() => {
-            jest.advanceTimersByTime(delay + duration + 1000);
+            vi.advanceTimersByTime(delay + duration + 1000);
         });
 
         expect(result.current).toBe(true);
@@ -99,9 +99,10 @@ describe("useDelayedCondition", () => {
         rerender({ condition: false });
 
         act(() => {
-            jest.advanceTimersByTime(1);
+            vi.advanceTimersByTime(1);
         });
 
         expect(result.current).toBe(false);
     });
 });
+

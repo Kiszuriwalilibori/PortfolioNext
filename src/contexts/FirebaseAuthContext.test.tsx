@@ -1,21 +1,21 @@
+import React from "react";
 import { render } from "@testing-library/react";
-
 import { FirebaseAuthContextProvider } from "./FirebaseAuthContext";
-
 import { onAuthStateChanged } from "firebase/auth";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 
-jest.mock("firebase/auth", () => ({
-    getAuth: jest.fn(() => ({})),
-    onAuthStateChanged: jest.fn(),
+vi.mock("firebase/auth", () => ({
+    getAuth: vi.fn(() => ({})),
+    onAuthStateChanged: vi.fn(),
 }));
 
-const mockedOnAuthStateChanged = jest.mocked(onAuthStateChanged);
+const mockedOnAuthStateChanged = vi.mocked(onAuthStateChanged);
 
 describe("FirebaseAuthContextProvider", () => {
     beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
 
-        mockedOnAuthStateChanged.mockReturnValue(jest.fn());
+        mockedOnAuthStateChanged.mockReturnValue(vi.fn());
     });
 
     it("subscribes to auth state changes once", () => {
@@ -34,14 +34,16 @@ describe("FirebaseAuthContextProvider", () => {
         expect(mockedOnAuthStateChanged).toHaveBeenCalledTimes(1);
     });
     it("handles auth listener error", () => {
-        const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+        const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
         let authErrorCallback!: (error: Error) => void;
 
-        mockedOnAuthStateChanged.mockImplementation((_auth, _callback, errorCallback) => {
-            authErrorCallback = errorCallback!;
+        mockedOnAuthStateChanged.mockImplementation((_auth: Parameters<typeof onAuthStateChanged>[0], _callback: Parameters<typeof onAuthStateChanged>[1], errorCallback?: Parameters<typeof onAuthStateChanged>[2]) => {
+            if (errorCallback) {
+                authErrorCallback = errorCallback as (error: Error) => void;
+            }
 
-            return jest.fn();
+            return vi.fn();
         });
 
         render(
