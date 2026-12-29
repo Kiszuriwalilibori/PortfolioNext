@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
 import { ProjectUtils } from "@/models/projects";
-import { SingleProjectInformations, SingleProjectInformationsColumn, StackDivider } from "./styled";
 import { Description, Features, Header, Links, ProjectsSwitch } from "./parts";
-
+import StackDivider from "./StackDivider";
 import { Comments, AddCommentButton } from "./Comments";
 import NotFound from "@/components/common/NotFound/NotFound";
 import BackToProjects from "./parts/BackToProjects";
 import { FirebaseAuthContextProvider } from "@/contexts/FirebaseAuthContext";
+
+import { SingleProjectInformations, SingleProjectInformationsColumn } from "./ProjectDetailsPage.styles";
 
 const BASE_URL = "https://portfolio-next-ten-sigma.vercel.app";
 const DEFAULT_KEYWORDS = ["portfolio", "developer", "react", "next.js"];

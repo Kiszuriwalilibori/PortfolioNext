@@ -2,8 +2,9 @@ import Typography from "@mui/material/Typography";
 import { SimpleIcons } from "@icons";
 import React from "react";
 import Box from "@mui/material/Box";
-import { projectLinkSx } from "../styled";
+// import { projectLinkSx } from "../styled";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { projectLinkSx } from "./Links.styles";
 
 interface Props {
     live: string;
