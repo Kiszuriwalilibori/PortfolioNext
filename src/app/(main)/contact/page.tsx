@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import PageTitle from "@/components/pageTitle";
+import PageTitle from "@/components/pageTitle/PageTitle";
 import contacts from "@/data/contacts";
 import ContactDetails from "./contactDetails";
 

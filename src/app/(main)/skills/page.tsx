@@ -3,7 +3,7 @@ import React from "react";
 
 import { useId } from "react";
 
-import PageTitle from "@/components/pageTitle";
+import PageTitle from "@/components/pageTitle/PageTitle";
 
 import { SkillsByCategory, EducationItem, Certificate } from "./components";
 import { skills } from "@/data/skills";

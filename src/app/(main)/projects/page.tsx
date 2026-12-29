@@ -12,7 +12,7 @@ import { projects } from "@/data/projects";
 import { useGetProjects } from "@/hooks";
 import { ProjectUtils } from "@/models/projects";
 
-import PageTitle from "@/components/pageTitle";
+import PageTitle from "@/components/pageTitle/PageTitle";
 
 import { NotFound } from "@/components/common/NotFound/NotFound";
 import SingleProject from "./parts/SingleProject";

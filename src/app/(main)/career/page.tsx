@@ -5,8 +5,8 @@ import { career } from "@/data/career";
 import { CareerItem } from "@/types";
 
 import CareerIcons from "./icons";
-import PageTitle from "@/components/pageTitle";
-import { Company, Duties, Position, Project } from "./styled";
+import PageTitle from "@/components/pageTitle/PageTitle";
+import { Company, Duties, Position, Project } from "./page.styles";
 import { NotFound } from "@/components/common/NotFound/NotFound";
 
 function Career() {
