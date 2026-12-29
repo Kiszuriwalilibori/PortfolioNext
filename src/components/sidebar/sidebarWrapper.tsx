@@ -1,7 +1,7 @@
 "use client";
 
-import { useBreakpoints } from "@/contexts";
-import { mobileViewports } from "@/models/viewports";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import { useTheme } from "@mui/material/styles";
 
 export const SidebarWrapper = ({
     mobileSidebar,
@@ -10,9 +10,10 @@ export const SidebarWrapper = ({
     mobileSidebar: React.ReactNode;
     desktopSidebar: React.ReactNode;
 }>) => {
-    const { viewportSize } = useBreakpoints();
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-    return mobileViewports.has(viewportSize) ? mobileSidebar : desktopSidebar;
+    return isMobile ? mobileSidebar : desktopSidebar;
 };
 
 export default SidebarWrapper;
