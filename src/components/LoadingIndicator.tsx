@@ -7,6 +7,8 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { useTheme } from "@mui/material/styles";
 
+import { backdropSx, boxSx, circularProgressSx, paperSx, typographySx } from "./LoadingIndicator.styles";
+
 type LoadingIndicatorProps = {
     open?: boolean;
     prompt?: string;
@@ -22,12 +24,7 @@ export default function LoadingIndicator({ open = true, prompt = "Loading...", s
     return (
         <Backdrop
             open={open}
-            sx={{
-                position: centeredInParent ? "absolute" : "fixed",
-                inset: 0,
-                zIndex: theme.zIndex.modal + 999,
-                backgroundColor: "transparent",
-            }}
+            sx={backdropSx(centeredInParent, theme.zIndex.modal)}
             // a11y
             tabIndex={-1}
         >
@@ -36,63 +33,25 @@ export default function LoadingIndicator({ open = true, prompt = "Loading...", s
                 aria-live="polite"
                 aria-busy={open}
                 aria-label={prompt}
-                sx={{
-                    position: "relative",
-                    width: size,
-                    height: size,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                }}
+                sx={boxSx(size)}
             >
                 {/* Kolorowy spinner – dekoracyjny */}
                 <CircularProgress
                     size={size}
                     thickness={3}
                     aria-hidden="true"
-                    sx={{
-                        position: "absolute",
-                        color: "transparent",
-                        animationDuration: SPINNER_ANIMATION_DURATION,
-                        "& .MuiCircularProgress-circle": {
-                            strokeLinecap: "round",
-                            stroke: "url(#mui-spinner-gradient)",
-                        },
-                    }}
+                    sx={circularProgressSx(SPINNER_ANIMATION_DURATION)}
                 />
 
                 {/* Szkliste wnętrze */}
                 <Paper
                     elevation={0}
                     aria-hidden="true"
-                    sx={{
-                        width: size * 0.82,
-                        height: size * 0.82,
-                        borderRadius: "50%",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        textAlign: "center",
-                        px: 2,
-                        background: "rgba(255,255,255,0.12)",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        backdropFilter: "blur(14px)",
-                        WebkitBackdropFilter: "blur(14px)",
-                        boxShadow: `
-              inset 0 1px 1px rgba(255,255,255,0.22),
-              0 8px 24px rgba(0,0,0,0.18)
-            `,
-                    }}
+                    sx={paperSx(size)}
                 >
                     <Typography
                         variant="caption"
-                        sx={{
-                            color: "#111",
-                            fontWeight: 600,
-                            lineHeight: 1.3,
-                            letterSpacing: 0.3,
-                            textShadow: "0 1px 1px rgba(255,255,255,0.35)",
-                        }}
+                        sx={typographySx}
                     >
                         {prompt}
                     </Typography>
@@ -114,3 +73,4 @@ export default function LoadingIndicator({ open = true, prompt = "Loading...", s
         </Backdrop>
     );
 }
+

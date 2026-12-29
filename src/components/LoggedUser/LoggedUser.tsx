@@ -16,6 +16,7 @@ import { requestLogout } from "@/fbase/auth";
 
 import { accountButtonSx, gravatarStyle } from "./LoggedUser.style";
 import ActionButton from "../common/ActionButton/ActionButton";
+import { dialogPaperSx, boxContentSx, titleSx, dialogActionsSx } from "./LoggedUser.styles";
 
 export default function LoggedUser() {
     const { user, isLogged } = useFirebaseAuth();
@@ -50,9 +51,7 @@ export default function LoggedUser() {
                 aria-labelledby="user-account-dialog-title"
                 slotProps={{
                     paper: {
-                        sx: {
-                            minWidth: 420,
-                        },
+                        sx: dialogPaperSx,
                     },
                 }}
             >
@@ -60,15 +59,11 @@ export default function LoggedUser() {
 
                 <DialogContent>
                     <Box
-                        sx={{
-                            textAlign: "center",
-                            px: 3,
-                            py: 2,
-                        }}
+                        sx={boxContentSx}
                     >
                         {user.email && <Gravatar email={user.email} size={64} style={gravatarStyle} />}
 
-                        <Typography variant="h6" sx={{ mt: 2 }}>
+                        <Typography variant="h6" sx={titleSx}>
                             {userName}
                         </Typography>
 
@@ -81,20 +76,7 @@ export default function LoggedUser() {
                 </DialogContent>
 
                 <DialogActions
-                    sx={{
-                        justifyContent: "space-between",
-                        gap: 2,
-                        px: 3,
-                        pb: 3,
-                        pt: 2,
-                        "& > :not(style) ~ :not(style)": {
-                            marginLeft: 0,
-                        },
-                        "@media (max-width: 450px)": {
-                            flexDirection: "column",
-                            alignItems: "center",
-                        },
-                    }}
+                    sx={dialogActionsSx}
                 >
                     <ActionButton variant="cancel" icon="/icons/cancel.svg" label="Cancel" onClick={handleClose} />
 
@@ -104,3 +86,4 @@ export default function LoggedUser() {
         </>
     );
 }
+

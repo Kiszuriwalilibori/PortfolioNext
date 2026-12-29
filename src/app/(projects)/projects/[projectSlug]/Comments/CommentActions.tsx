@@ -12,6 +12,7 @@ import { Actions, EditButton, RemoveButton } from "./Comments.style";
 import { CommentEditorDialog } from "./CommentEditorDialog";
 import LoadingIndicator from "@/components/LoadingIndicator";
 import ActionButton from "@/components/common/ActionButton/ActionButton";
+import { dialogActionsSx } from "./CommentActions.styles";
 
 interface Props {
     comment: PublicComment;
@@ -78,7 +79,7 @@ const CommentActions = ({ comment, projectID, projectTitle }: Props) => {
                     <DialogContent>
                         <DialogContentText id="confirm-delete-dialog-description">Are you sure you want to delete this comment? This action cannot be undone.</DialogContentText>
                     </DialogContent>
-                    <DialogActions sx={{ justifyContent: "center", gap: 1 }}>
+                    <DialogActions sx={dialogActionsSx}>
                         <ActionButton variant="cancel" icon="/icons/cancel.svg" label="Cancel" onClick={closeConfirm} />
 
                         <ActionButton variant="remove" icon="/icons/delete.svg" label="Delete" onClick={handleConfirmRemove} disabled={isSubmitting} />
@@ -91,3 +92,4 @@ const CommentActions = ({ comment, projectID, projectTitle }: Props) => {
 };
 
 export default CommentActions;
+

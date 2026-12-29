@@ -22,6 +22,11 @@ export const microphoneButtonSx = {
         backgroundColor: "action.backgroundColor",
     },
 };
+export const combinedMicrophoneButtonSx = (listening: boolean) => ({
+    ...microphoneButtonSx,
+    ...listeningMicrophoneSx(listening),
+});
+
 
 export const listeningMicrophoneSx = (listening: boolean) => {
     if (listening) {

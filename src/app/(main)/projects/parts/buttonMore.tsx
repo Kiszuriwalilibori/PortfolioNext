@@ -6,6 +6,7 @@ import { PageUtils } from "@/models/pages";
 
 import Icons from "@icons";
 import { Project } from "@/types";
+import { moreButtonSx } from "./buttonMore.styles";
 
 interface Props {
     slug: Project["slug"];
@@ -15,8 +16,9 @@ interface Props {
 export default function ButtonMore(props: Props) {
     const { slug, title } = props;
     return (
-        <MoreButtonStyled variant="contained" color="primary" LinkComponent={Link} href={PageUtils.projectPage(slug)} endIcon={Icons["send"]} aria-label={`Link to ${title} project`} sx={{ marginTop: "auto" }}>
+        <MoreButtonStyled variant="contained" color="primary" LinkComponent={Link} href={PageUtils.projectPage(slug)} endIcon={Icons["send"]} aria-label={`Link to ${title} project`} sx={moreButtonSx}>
             <Box component="span">Details</Box>
         </MoreButtonStyled>
     );
 }
+

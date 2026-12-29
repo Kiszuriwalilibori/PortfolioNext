@@ -12,6 +12,8 @@ import { validateAndSubmitComment } from "../AddComment/utils";
 import { ButtonsStack, CharacterCounter, CommentTextField } from "./Comments.style";
 import LoadingIndicator from "@/components/LoadingIndicator";
 import MicrophoneButton from "./MicropohoneButton";
+import { boxMinHeightSx } from "./CommentEditorDialog.styles";
+
 
 interface Props extends Omit<ModalProps, "title"> {
     project: Project["title"];
@@ -104,7 +106,7 @@ export const CommentEditorDialog = (props: Props) => {
             onClose={onClose}
             content={
                 <>
-                    <Box sx={{ minHeight: "52px" }}>
+                    <Box sx={boxMinHeightSx}>
                         {commentError && (
                             <Alert severity="error" role="alert" aria-live="polite" aria-atomic="true">
                                 {commentError}

@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 
 import { useId } from "react";
+import { skillsByCategorySx } from "./skillsByCategory.styles";
 
 interface Props {
     skillsSelectedByCategory: string[];
@@ -12,7 +13,7 @@ function SkillsByCategory(props: Props) {
     const ID = useId();
 
     return (
-        <Box sx={{ width: "100%", paddingBottom: 2 }}>
+        <Box sx={skillsByCategorySx}>
             <h3>{heading}</h3>
             <ul>
                 {skillsSelectedByCategory.map(skill => {
@@ -24,3 +25,4 @@ function SkillsByCategory(props: Props) {
 }
 
 export default SkillsByCategory;
+

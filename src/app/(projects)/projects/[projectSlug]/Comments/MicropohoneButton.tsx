@@ -3,7 +3,7 @@
 import IconButton from "@mui/material/IconButton";
 
 import Icons from "@icons";
-import { listeningMicrophoneSx, microphoneButtonSx } from "./MicrophoneButton.styles";
+import { combinedMicrophoneButtonSx } from "./MicrophoneButton.styles";
 
 interface Props {
     onClick: () => void;
@@ -16,10 +16,7 @@ const MicrophoneButton = ({ onClick, disabled = false, listening }: Props) => {
         <IconButton
             onClick={onClick}
             disabled={disabled}
-            sx={{
-                ...microphoneButtonSx,
-                ...listeningMicrophoneSx(listening),
-            }}
+            sx={combinedMicrophoneButtonSx(listening)}
             aria-label={listening ? "Stop voice input" : "Start voice input"}
         >
             {Icons.microphone}
@@ -28,3 +25,4 @@ const MicrophoneButton = ({ onClick, disabled = false, listening }: Props) => {
 };
 
 export default MicrophoneButton;
+

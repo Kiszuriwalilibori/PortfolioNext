@@ -11,6 +11,7 @@ import { certificates } from "@/data/certificates";
 import { education } from "@/data/education";
 import { SkillLevel } from "@/types";
 import { NotFound } from "@/components/common/NotFound/NotFound";
+import { dividerSx } from "./page.styles";
 
 const headings: Record<SkillLevel, string> = {
     good: "I feel reasonably comfortable with:",
@@ -32,14 +33,14 @@ export default function Skills() {
                 <div className="container">
                     <PageTitle title="Skills & Education" />
                     <h2>Skills:</h2>
-                    <Divider sx={{ width: 1 }} />
+                    <Divider sx={dividerSx} />
                     {Object.entries(skills).map(([level, skillsByLevel], index) => (
                         <React.Fragment key={level}>
                             <SkillsByCategory skillsSelectedByCategory={skillsByLevel as string[]} heading={headings[level as SkillLevel]} />
-                            {index < Object.entries(skills).length - 1 && <Divider sx={{ width: 1 }} />}
+                            {index < Object.entries(skills).length - 1 && <Divider sx={dividerSx} />}
                         </React.Fragment>
                     ))}
-                    <Divider sx={{ width: 1 }} />
+                    <Divider sx={dividerSx} />
                     <h2>Education:</h2>
                     <ul className="education">
                         {education &&
@@ -64,3 +65,4 @@ export default function Skills() {
         </section>
     );
 }
+

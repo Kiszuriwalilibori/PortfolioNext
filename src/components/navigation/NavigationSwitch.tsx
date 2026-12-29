@@ -17,7 +17,7 @@ export const NavigationToggler = ({ ref }: Props) => {
     const { toggleMenuVisibility, isMenuVisible } = useMenuVisibilityContext();
 
     return (
-        <IconButton ref={ref} onClick={toggleMenuVisibility} aria-label={isMenuVisible ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuVisible} aria-controls="mobile-navigation" disableRipple disableFocusRipple size="large" sx={{ ...navigationTogglerSx, ...touchableSx }}>
+        <IconButton ref={ref} onClick={toggleMenuVisibility} aria-label={isMenuVisible ? "Close navigation menu" : "Open navigation menu"} aria-expanded={isMenuVisible} aria-controls="mobile-navigation" disableRipple disableFocusRipple size="large" sx={[navigationTogglerSx, touchableSx]}>
             <Image src="/icons/hamburger.svg" alt="" aria-hidden="true" width={30} height={30} />
         </IconButton>
     );
