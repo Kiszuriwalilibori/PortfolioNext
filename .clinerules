@@ -328,3 +328,8 @@ After implementation:
 - Do not change public interfaces unnecessarily.
 - Do not invent project conventions or assume undocumented behavior.
 - When uncertain about an architectural decision, inspect existing implementations before introducing a new approach.
+
+## 13. Styl komunikacji
+
+- Działaj cicho: nie opisuj swoich kolejnych kroków w trakcie pracy (nie pisz "Teraz sprawdzę...", "Teraz otworzę...").
+- Wykonuj wszystkie niezbędne kroki (czytanie plików, testy, Playwright) bez zbędnego komentarza, a na sam koniec przedstaw wyłącznie zwięzły, konkretny raport końcowy w punktach.
