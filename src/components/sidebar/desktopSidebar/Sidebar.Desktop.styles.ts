@@ -1,7 +1,8 @@
+import type { SxProps, Theme } from "@mui/material/styles";
 import { design } from "@/themes/design";
 
-export const sidebarSx = {
-    display: "none",
+export const sidebarSx: SxProps<Theme> = {
+    display: { xs: "none", md: "flex" },
     flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
@@ -16,20 +17,13 @@ export const sidebarSx = {
     color: "#fff",
     textAlign: "left",
     backgroundColor: design.primary.light,
-
-    "@media (min-width: 768px)": {
-        display: "flex",
-    },
-
-    "@media (min-width: 1500px)": {
-        maxWidth: 375,
-        marginLeft: "calc((100vw - 1500px) / 2)",
-    },
+    maxWidth: { xxl: 375 },
+    marginLeft: { xxl: "calc((100vw - 1500px) / 2)" },
 };
 
 export const authorSx = {
     textAlign: "center",
-    color: "#fff",
+    color: "common.white",
     padding: 2.5,
     paddingTop: 3.75,
     display: "flex",

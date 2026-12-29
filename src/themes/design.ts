@@ -20,6 +20,7 @@ export const design = {
             md: 768,
             lg: 991,
             xl: 1024,
+            xxl: 1500,
         },
     },
 };

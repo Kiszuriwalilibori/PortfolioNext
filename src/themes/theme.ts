@@ -6,6 +6,9 @@ import { common } from "@mui/material/colors";
 import { design } from "./design";
 
 declare module "@mui/material/styles" {
+    interface BreakpointOverrides {
+        xxl: true;
+    }
     interface TypographyVariants {
         singleProjectLink: React.CSSProperties;
         sidebarName: React.CSSProperties;
@@ -59,6 +62,7 @@ let theme = createTheme({
             md: design.breakpoints.values.md,
             lg: design.breakpoints.values.lg,
             xl: design.breakpoints.values.xl,
+            xxl: design.breakpoints.values.xxl,
         },
     },
 });

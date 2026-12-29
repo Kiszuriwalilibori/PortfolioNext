@@ -1,4 +1,4 @@
-import type { SxProps } from "@mui/material/styles";
+import type { SxProps, Theme } from "@mui/material/styles";
 
 import { design } from "@/themes/design";
 
@@ -39,13 +39,11 @@ export const projectScreenSx = (image: string): SxProps => ({
     },
 });
 
-export const headerSx: SxProps = {
+export const headerSx: SxProps<Theme> = {
     position: "relative",
     zIndex: 1,
     minHeight: 640,
     backgroundColor: "secondary.main",
-    [`@media (min-width: 1500px)`]: {
-        maxWidth: 1500,
-        margin: "0 auto",
-    },
+    maxWidth: { xxl: 1500 },
+    margin: { xxl: "0 auto" },
 };
