@@ -1,5 +1,7 @@
+"use client";
+
 import Icons from "@/components/common/icons";
-import { PreviousButton } from "../styled";
+import { PreviousButton } from "./ToPrevious.styles";
 
 interface Props {
     target: string;
@@ -15,3 +17,7 @@ export const ToPrevious = (props: Props) => {
 };
 
 export default ToPrevious;
+
+
+
+
