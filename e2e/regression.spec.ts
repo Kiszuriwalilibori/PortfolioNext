@@ -86,3 +86,18 @@ test.describe("Audyt regresji wizualnej i funkcjonalnej", () => {
     });
 });
 
+    test("LoadingIndicator - stan ładowania komponentu", async ({ page }) => {
+        await page.route("**/api/comments**", () => {
+            // Keep request pending by not fulfilling or aborting immediately
+        });
+
+
+        await page.goto("/projects/portfolio-next");
+
+        const progressbar = page.locator('[role="progressbar"]').first();
+        await expect(progressbar).toBeVisible();
+
+        await expect(page).toHaveScreenshot("loading-indicator.png");
+    });
+
+
