@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { waitForStablePage } from "./helpers/waitForStablePage";
 
 const ROUTES = [
     { name: "home", path: "/" },
@@ -40,7 +41,7 @@ test.describe("Responsive regression — breakpoint boundaries", () => {
                     waitUntil: "domcontentloaded",
                 });
 
-                await page.evaluate(() => document.fonts.ready);
+                await waitForStablePage(page);
 
                 await expect(page.locator("body")).toBeVisible();
 
