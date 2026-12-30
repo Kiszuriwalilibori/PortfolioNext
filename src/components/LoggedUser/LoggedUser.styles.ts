@@ -1,3 +1,4 @@
+import theme from "@/themes";
 import { SxProps, Theme } from "@mui/material/styles";
 
 export const dialogPaperSx: SxProps<Theme> = {
@@ -23,8 +24,13 @@ export const dialogActionsSx: SxProps<Theme> = {
     "& > :not(style) ~ :not(style)": {
         marginLeft: 0,
     },
-    "@media (max-width: 450px)": {
+    [theme.breakpoints.down("sm")]: {
         flexDirection: "column",
         alignItems: "center",
+    },
+};
+export const dialogTitleSx: SxProps<Theme> = {
+    [theme.breakpoints.down("sm")]: {
+        textAlign: "center",
     },
 };

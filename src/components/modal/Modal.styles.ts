@@ -5,8 +5,8 @@ const StyledDialog = styled(Dialog)(({ theme }) => ({
     "& .MuiDialog-paper": {
         padding: theme.spacing(4),
         maxWidth: "unset",
-        minWidth: "600px",
-        "@media (max-width:600px)": {
+        minWidth: "520px",
+        [theme.breakpoints.down("sm")]: {
             minWidth: "90vw",
         },
     },

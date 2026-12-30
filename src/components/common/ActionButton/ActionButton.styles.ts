@@ -29,6 +29,7 @@ const ACTION_BUTTON_COLORS: Record<
     logout: {
         background: "primary.main",
         hoverBackground: "primary.dark",
+        color: theme.palette.common.white,
     },
 };
 

@@ -16,7 +16,7 @@ import { requestLogout } from "@/fbase/auth";
 
 import { accountButtonSx, gravatarStyle } from "./LoggedUser.style";
 import ActionButton from "../common/ActionButton/ActionButton";
-import { dialogPaperSx, boxContentSx, titleSx, dialogActionsSx } from "./LoggedUser.styles";
+import { dialogPaperSx, boxContentSx, titleSx, dialogActionsSx, dialogTitleSx } from "./LoggedUser.styles";
 
 export default function LoggedUser() {
     const { user, isLogged } = useFirebaseAuth();
@@ -55,13 +55,13 @@ export default function LoggedUser() {
                     },
                 }}
             >
-                <DialogTitle id="user-account-dialog-title">Account</DialogTitle>
+                <DialogTitle id="user-account-dialog-title" sx={dialogTitleSx}>
+                    Account
+                </DialogTitle>
 
                 <DialogContent>
-                    <Box
-                        sx={boxContentSx}
-                    >
-                        {user.email && <Gravatar email={user.email} size={64} style={gravatarStyle} />}
+                    <Box sx={boxContentSx}>
+                        {user.email && <Gravatar email={user.email} size={64} style={{ ...gravatarStyle, margin: "0 auto" }} />}
 
                         <Typography variant="h6" sx={titleSx}>
                             {userName}
@@ -75,9 +75,7 @@ export default function LoggedUser() {
                     </Box>
                 </DialogContent>
 
-                <DialogActions
-                    sx={dialogActionsSx}
-                >
+                <DialogActions sx={dialogActionsSx}>
                     <ActionButton variant="cancel" icon="/icons/cancel.svg" label="Cancel" onClick={handleClose} />
 
                     <ActionButton variant="logout" icon="/icons/log-out.svg" label="Log out" onClick={handleLogout} />
@@ -86,4 +84,3 @@ export default function LoggedUser() {
         </>
     );
 }
-
