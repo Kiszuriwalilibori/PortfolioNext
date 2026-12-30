@@ -1,3 +1,17 @@
+/*
+ * Testy sprawdzają:
+ * - status odpowiedzi 200 dla anonimowego użytkownika,
+ * - brak pola authorEmail w commentrze zwracanym anonimu,
+ * - brak pola userId w komentarzu zwracanym anonimu,
+ * - isOwner ustawione na false dla użytkownika anonimowego,
+ * - brak wywołania verifyUserToken przy żądaniu bez nagłówka Authorization,
+ * - status odpowiedzi 200 dla zalogowanego właściciela komentarza,
+ * - isOwner ustawione na true dla zalogowanego właściciela komentarza,
+ * - brak pola authorEmail w komentarzu zwracanym zalogowanemu właścicielowi,
+ * - brak pola userId w komentarzu zwracanym zalogowanemu właścicielowi,
+ * - status odpowiedzi 200 dla zalogowanego użytkownika innego niż właściciel,
+ * - isOwner ustawione na false dla komentarza innego użytkownika.
+ */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
 

@@ -1,3 +1,9 @@
+/*
+ * Testy sprawdzają:
+ * - otwarcie dialogu komentarza dla zalogowanego użytkownika,
+ * - wywołanie requestLogin dla gościa,
+ * - wyświetlenie komunikatu błędu logowania przy nieudanej autoryzacji.
+ */
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -11,7 +17,7 @@ vi.mock("@/contexts", () => ({
     useFirebaseAuth: vi.fn(),
 }));
 
-vi.mock("@/hooks", async (importOriginal) => {
+vi.mock("@/hooks", async importOriginal => {
     const actual = await importOriginal<typeof import("@/hooks")>();
     return {
         ...actual,

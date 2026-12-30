@@ -1,3 +1,9 @@
+/*
+ * Testy sprawdzają:
+ * - status odpowiedzi 403 przy próbie usunięcia komentarza przez użytkownika niebędącego właścicielem,
+ * - brak wywołania usunięcia dokumentu (mockDelete) przy odrzuconym usunięciu,
+ * - brak wywołania rewalidacji ścieżki projektu (mockRevalidate) przy odrzuconym usunięciu.
+ */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
 

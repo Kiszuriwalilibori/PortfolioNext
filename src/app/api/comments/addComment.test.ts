@@ -1,3 +1,9 @@
+/*
+ * Testy sprawdzają:
+ * - użycie tożsamości autora z zweryfikowanego tokenu, a nie z ciała żądania,
+ * - odrzucenie żądania bez ważnego tokenu,
+ * - odrzucenie tokenu bez adresu e-mail.
+ */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
 

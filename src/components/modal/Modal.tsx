@@ -14,7 +14,7 @@ export default function Modal(props: ModalProps) {
     const { isOpen, onClose, title, actions, content, subtitle } = props;
 
     return (
-        <Dialog open={isOpen} keepMounted onClose={onClose} disableScrollLock role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby={subtitle ? "modal-subtitle" : undefined}>
+        <Dialog open={isOpen} keepMounted onClose={onClose} disableScrollLock aria-labelledby="modal-title" aria-describedby={subtitle ? "modal-subtitle" : undefined}>
             <Title>
                 <TitleText id="modal-title">{title}</TitleText>
                 {subtitle && <Subtitle id="modal-subtitle">{subtitle}</Subtitle>}

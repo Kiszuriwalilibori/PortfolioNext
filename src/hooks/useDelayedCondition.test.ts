@@ -1,3 +1,11 @@
+/*
+ * Testy sprawdzają:
+ * - hook nie staje się prawdziwy przed upływem opóźnienia,
+ * - hook staje się prawdziwy po upływie opóźnienia,
+ * - warunek kończący się przed upływem opóźnienia uniemożliwia stania się widocznym,
+ * - widoczność jest utrzymywana przez minimalny czas trwania,
+ * - widoczność jest utrzymywana, jeśli warunek trwa dłużej niż opóźnienie i czas trwania.
+ */
 import { act, renderHook } from "@testing-library/react";
 import useDelayedCondition from "./useDelayedCondition";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
@@ -105,4 +113,3 @@ describe("useDelayedCondition", () => {
         expect(result.current).toBe(false);
     });
 });
-

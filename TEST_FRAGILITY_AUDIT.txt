@@ -1,0 +1,135 @@
+# Audyt kruchości testów jednostkowych (Jest/RTL) — PortfolioNext
+
+## 1. Podsumowanie ogólne
+
+- **Data audytu:** 30 grudnia 2026
+- **Liczba przeanalizowanych plików:** 9
+- **Rozkład kruchości:** Niska ×3, Średnia ×6, Wysoka ×0
+- **Zakres:** wyłącznie jednostkowe testy `*.test.ts(x)` w katalogu `src/`. Testy E2E w `e2e/` zostały pominięte na wyraźne życzenie.
+- **Kryterium oceny:** odporność na planowaną migrację CSS → MUI (selektory oparte o klasy CSS, np. `.MuiButton-root`, są najbardziej kruche; selektory ARIA `getByRole`, `getByLabel` oraz `data-testid` są odporne), a także ogólna kruchość wynikająca ze sztywnego oparcia na wewnętrznej strukturze implementacji (Firestore, komunikaty, sygnatury).
+
+## 2. Tabela zbiorcza
+
+| Plik                                                                              | Ocena kruchości | Główne ryzyko (1 zdanie)                                                                                                                                             |
+| --------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/(projects)/projects/[projectSlug]/Comments/AddCommentButton.test.tsx`    | Niska           | Brak istotnych ryzyk — selektory oparte o role ARIA i `data-testid`, odporne na migrację CSS → MUI.                                                                  |
+| `src/app/(projects)/projects/[projectSlug]/Comments/CommentEditorDialog.test.tsx` | Niska           | Test fokusu po `Escape` zależy od zachowania focus-trapa MUI Dialog i mógłby się zachować inaczej przy własnej implementacji.                                        |
+| `src/app/api/comments/addComment.test.ts`                                         | Średnia         | Asercje sprawdzają wewnętrzną strukturę `adminDb` i dokładny obiekt przekazany do `hasRecentComment` — zmiana sposobu zapisu złamie test mimo poprawnego zachowania. |
+| `src/app/api/comments/deleteComment.test.ts`                                      | Średnia         | Test zależy od wewnętrznej ścieżki dostępu do dokumentu Firestore przez mocki `adminDb` i `verifyCommentOwnershipByUid`.                                             |
+| `src/app/api/comments/getComment.test.ts`                                         | Średnia         | Mock `collection().where().get()` zakłada konkretną strukturę zapytania Firestore — refaktoryzacja wymusi aktualizację mocka.                                        |
+| `src/app/api/comments/updateComment.test.ts`                                      | Średnia         | Mock `collection().doc().get()/update()` oraz nazwy pól requestu (`ID`, `projectID`) sztywno przywiązują test do wewnętrznej implementacji i kontraktu API.          |
+| `src/contexts/FirebaseAuthContext.test.tsx`                                       | Średnia         | Mock skoppowany do sygnatur Firebase Client SDK, asercja liczby wywołań po `rerender` oraz asercja dokładnego komunikatu konsoli.                                    |
+| `src/hooks/useDelayedCondition.test.ts`                                           | Niska           | Brak ryzyka dla migracji CSS → MUI — testy sprawdzają wyłącznie boolean zwracany przez hook, bez DOM.                                                                |
+| `src/models/comments/verifyCommentOwnershipByUid.test.ts`                         | Niska           | Brak ryzyka — czysty test jednostkowy funkcji bez UI, DOM, timerów ani mocków.                                                                                       |
+
+## 3. Szczegóły per plik
+
+### 3.1. `src/app/(projects)/projects/[projectSlug]/Comments/AddCommentButton.test.tsx` — ocena: **Niska**
+
+**Ryzykowne miejsca:** brak istotnych.
+
+- Selektory oparte o `getByRole("button", { name: /leave a comment/i })` (linie 67–69, 93–95, 125–127) oraz `getByTestId("comment-dialog")` (linia 72) — odporne na migrację CSS → MUI, ponieważ korzystają z ról ARIA, a nie klas CSS.
+- Izolacja stanu zapewniona przez `beforeEach(() => vi.clearAllMocks())` (linie 41–43).
+- Minimalne mockowanie wewnętrznych szczegółów; `CommentEditorDialog` mockowany jako uproszczony element z `data-testid` (linie 26–33) — akceptowalne.
+
+**Uwaga (nie kruchość):** brak `afterEach(() => vi.restoreAllMocks())`, ale `clearAllMocks` w `beforeEach` wystarcza przy tym scope mocków.
+
+**Rekomendacja:** utrzymać obecne podejście oparte o role ARIA; przy migracji CSS → MUI testy nie wymagają zmian, o ile nazwy dostępności (accessible name) przycisków pozostaną stabilne.
+
+### 3.2. `src/app/(projects)/projects/[projectSlug]/Comments/CommentEditorDialog.test.tsx` — ocena: **Niska**
+
+**Ryzykowne miejsca:**
+
+- Test fokusu (linie 147–164): `toHaveFocus()` po naciśnięciu `Escape` zależy od zachowania `ReturnFocusNode` w MUI Dialog — przy migracji do własnej implementacji focus-trapu punkt ten mógłby się zachować inaczej. To jedyny potencjalnie wrażliwy punkt w tym pliku.
+- Brak globalnego `vi.clearAllMocks()` — ale brak mutate'owanych stanów między testami, więc ryzyko minimalne.
+
+**Mieścia stabilne:** wszystkie selektory przez ARIA: `getByRole("dialog")`, `getByRole("button", { name: "Cancel" })`, `getByRole("textbox")`, `getByRole("button", { name: "Close dialog" })` (linie 67, 79, 95, 100, 118, 137–139, 156) — odporne na migrację CSS → MUI. Mocki hooków (`@/hooks`, `useCommentsMutation`) na poziomie modułu z fabryką — stabilne.
+
+**Rekomendacja:** jeśli focus-trap zostanie przepisany na własną implementację, przetestować explcytnie, gdzie ląduje fokusa po zamknięciu dialogu; ewentualnie rozważyć dodanie `vi.clearAllMocks()` w `beforeEach` jako profilaktyka.
+
+### 3.3. `src/app/api/comments/addComment.test.ts` — ocena: **Średnia**
+
+**Ryzykowne miejsca:**
+
+- Sztywne oparcie na strukturze wewnętrznej `adminDb`: mock `@/fbase/admin` odtwarza `collection().add()` (linie 12–18), a asercje sprawdzają `mockAdd.mock.calls[0][0]` (linia 81) — zmiana sposobu zapisu (np. batch/transaction albo inna nazwa kolekcji) złamie test mimo poprawnego zachowania.
+- Sprawdzanie argumentu `mockHasRecentComment` z wykreowanym obiektem `{}` (linia 91) — uzależnione od dokładnej implementacji wywoływanej funkcji.
+- Mock `handleApiError` odtwarza logikę statusów 401/500 (linie 34–40) — jeśli implementacja w `CommentsUtils` zmieni mapowanie błędów, test przejdzie fałszywie.
+
+**Mieścia stabilne:** izolacja OK — `vi.clearAllMocks()` + reset mocków w `beforeEach` (linie 57–68). Dane testowe statyczne — brak `Date.now`/`Math.random`.
+
+**Rekomendacja:** ograniczyć asercje do kontraktu API (status odpowiedzi, wywołanie/zablokowanie mutacji) zamiast dokładnej struktury zapisu Firestore; mapowanie błędów przetestować osobno w teście jednostkowym `handleApiError`, a nie odtwarzać je w mocku.
+
+### 3.4. `src/app/api/comments/deleteComment.test.ts` — ocena: **Średnia**
+
+**Ryzykowne miejsca:**
+
+- Asercje po `expect(response.status)` (linia 75), `expect(mockDelete)` (linia 76) i `expect(mockRevalidate)` (linia 77) są poprawne, ale test częściowo zależy od wewnętrznej ścieżki dostępu do dokumentu Firestore: mockowanie obejmuje strukturę `adminDb` (linia 11), `verifyUserToken` (linia 24) i `verifyCommentOwnershipByUid` (linia 25).
+
+**Mieścia stabilne:** brak sztywnych selektorów DOM, klas CSS, ról ARIA, tagów, `nth-child`, opóźnień, dat, `Date.now` ani `Math.random`. Stan czyszczony przez `vi.clearAllMocks()` (linia 53).
+
+**Rekomendacja:** zweryfikować warstwę dostępu do Firestore przez dedykowany test `verifyCommentOwnershipByUid` (już istnieje) i nie dublować go w teście API; w teście deleteComment asertować głównie status i skutki (mutacja, revalidate).
+
+### 3.5. `src/app/api/comments/getComment.test.ts` — ocena: **Średnia**
+
+**Ryzykowne miejsca:**
+
+- Mock `adminDb` (linia 9) zakłada konkretną strukturę `collection().where().get()` (linia 11) — refaktoryzacja zapytania Firestore może wymusić aktualizację mocka.
+- Mock `CommentsUtils` (linia 19) ogranicza test do wycinka zachowania API; uzależnia go od implementacji warstwy pomocniczej.
+- 3 testy sprawdzają m.in.: status, brak `authorEmail` (62), `userId` (63), `isOwner` (64), brak wywołania `verifyUserToken` (65); `isOwner` (79), brak `authorEmail` (80), `userId` (81); status i `isOwner` (95).
+
+**Mieścia stabilne:** brak sztywnych selektorów DOM, klas CSS, ról ARIA, tagów, `nth-child`, opóźnień, dat. Stan czyszczony przez `vi.clearAllMocks()` (linia 33).
+
+**Rekomendacja:** rozdzielić testy jednostkowe logiki `CommentsUtils` od testów kontraktowych API; w teście `getComment` symulować zachowanie `adminDb` na poziomie publicznego kontraktu modelu (np. funkcja zwracająca dokument albo `null`) zamiast odtwarzać łańcuch `collection().where().get()`.
+
+### 3.6. `src/app/api/comments/updateComment.test.ts` — ocena: **Średnia**
+
+**Ryzykowne miejsca:**
+
+- Mockowanie `adminDb` (linia 11) zakłada strukturę `collection().doc().get()/update()` (linia 13) — podatne na zmianę sposobu dostępu do Firestore.
+- Test zależy od nazw pól requestu `ID` (63) i `projectID` (64) — zmiana kontraktu API może wymagać aktualizacji danych testowych.
+- Test `updateComment` (linia 58) sprawdza status (71), brak wywołania `mockUpdate` (72) i `mockRevalidate` (73).
+
+**Mieścia stabilne:** brak sztywnych selektorów DOM, klas CSS, ról ARIA, tagów, `nth-child`, opóźnień, dat. Stan czyszczony przez `vi.clearAllMocks()` (linia 48).
+
+**Rekomendacja:** utrzymać dane testowe spójne z realnym kontraktem API (walidacja pól `ID`/`projectID` testowana raz w `validateCommentFields`); ograniczyć asercje do zachowania widocznego dla klienta (status, revalidate) zamiast dokładnej ścieżki dostępu do Firestore.
+
+### 3.7. `src/contexts/FirebaseAuthContext.test.tsx` — ocena: **Średnia**
+
+**Ryzykowne miejsca:**
+
+- Linia 41: `mockImplementation` z typowaniem przez `Parameters<typeof onAuthStateChanged>[0..2]` jest sztywno skoppowane do sygnatury Firebase Client SDK — zmiana implementacji `FirebaseAuthContext` może wymagać adaptacji mocka.
+- Linia 34: asercja `toHaveBeenCalledTimes(1)` po `rerender` zależy od konkretnej implementacji subskrypcji w providerze (efekt z pustą tablicą zależności).
+- Linia 57: asercja `toHaveBeenCalledWith("Firebase auth listener error:", ...)` jest sztywna na dokładny komunikat konsoli — zmiana treści logu błędu złamie test mimo niezmienionego zachowania użytkownika.
+
+**Mieścia stabilne:** brak selektorów DOM/CSS, brak `waitForTimeout`, właściwa izolacja przez `beforeEach` + `vi.clearAllMocks` (linie 15–19).
+
+**Rekomendacja:** zastąpić asercję dokładnego komunikatu sprawdzeniem, że handler błędu został wywołany z obiektem błędu (`expect.objectContaining` / `expect.any(Error)`), bez wiązania na treść logu; typowanie mocka oparte o generyczne typy Firebase, by mniej zależało od wersji SDK.
+
+### 3.8. `src/hooks/useDelayedCondition.test.ts` — ocena: **Niska**
+
+**Ryzykowne miejsca:** jedyna teoretyczna kruchość to sztywne wartości `delay`/`duration` (linie 6–7) testowane w relacjach arytmetycznych (`delay - 1`, `duration - 1`) — to zamierzone testowanie granic logiki hooka, nie kruchość.
+
+**Mieścia stabilne:** testy sprawdzają wyłącznie zwracany boolean hooka przez `result.current` — brak selektorów DOM, klas CSS, `.Mui...`, tagów czy kolejności. Migracja CSS → MUI nie ma jak tego dotknąć. Fake timers (`vi.useFakeTimers()` linia 10, `vi.clearAllTimers()` linia 14) poprawnie izolowane w `beforeEach`/`afterEach`; brak `waitForTimeout`/`setTimeout`, brak dat/losowości.
+
+**Rekomendacja:** brak zmian wymaganych; wzorcowy test jednostkowy hooka.
+
+### 3.9. `src/models/comments/verifyCommentOwnershipByUid.test.ts` — ocena: **Niska**
+
+**Ryzykowne miejsca:** brak.
+
+**Mieścia stabilne:** czysty test jednostkowy funkcji bez UI — brak DOM, CSS, timerów, mocków, dat. Asercje używają `not.toThrow()`/`toThrow()` na funkcji czystej — stabilne przy każdej refaktoryzacji CSS/MUI. Nie asertuje treści komunikatu błędu — celowe (testuje kontrakt "rzuca/błędu nie rzuca").
+
+**Rekomendacja:** brak zmian wymaganych.
+
+## 4. Rekomendacje systemowe
+
+1. **Ujednolicić czyszczenie mocków:** we wszystkich plikach testowych dodać `afterEach(() => { vi.restoreAllMocks(); })` (obok istniejących `beforeEach` z `vi.clearAllMocks()`), aby zagwarantować pełny reset także dla mocków implementacji (`mockImplementation`). Obecnie brak `restoreAllMocks` występuje m.in. w `AddCommentButton.test.tsx` i `CommentEditorDialog.test.tsx`.
+2. **Preferencja ról ARIA nad klasami CSS:** przy dalszym developcie testów trzymać się selektorów `getByRole`, `getByLabel` oraz `data-testid` — to kluczowa odporność na planowaną migrację CSS → MUI. Unikane klas `.Mui...`, selektorów CSS i zagnieżdżonych struktur DOM.
+3. **Unikać asercji na dokładnych komunikatach:** komunikaty błędów (np. `"Firebase auth listener error:"`) nie są kontraktem użytkownika — asertować co najwyżej fakt wywołania handlera z obiektem błędu.
+4. **Unikać asercji na wewnętrznej strukturze Firestore:** testy API nie powinny odtwarzać łańcucha `collection().doc()/where().get()/add()/update()`; zamiast tego mockować publiczne funkcje modelu (`verifyCommentOwnershipByUid`, `CommentsUtils`) na poziomie kontraktu, a szczegółową strukturę Firestore testować w jednym miejscu.
+5. **Rozdzielić testy jednostkowe API od testów kontraktowych:** testy tras API (`/api/comments/*`) powinny weryfikować wyłącznie kontrakt HTTP (status, ciało, skutki uboczne typu revalidate), a logikę pomocniczą (`CommentsUtils`, `handleApiError`) pokrywać osobnymi testami jednostkowymi — dzięki temu zmiana mapowania błędów nie spowoduje fałszywie przechodzącego testu API.
+6. **Świadome mockowanie subskrypcji:** tam, gdzie test asertuje liczbę wywołań subskrypcji (`toHaveBeenCalledTimes` po `rerender`), rozważyć asercję zachowania (np. broker dostaje cleanup) zamiast dokładnej liczby wywołań zależnej od implementacji efektu.
+
+## 5. Weryfikacja
+
+We wszystkich partiach audytu polecenia weryfikacyjne `npx tsc --noEmit` oraz `npm run lint` przeszły pomyślnie. Zmiany ograniczone były wyłącznie do komentarzy — żaden kod testowy ani produkcyjny nie był modyfikowany w toku audytu.

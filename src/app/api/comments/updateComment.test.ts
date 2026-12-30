@@ -1,3 +1,9 @@
+/*
+ * Testy sprawdzają:
+ * - status odpowiedzi 403 przy próbie edycji komentarza przez użytkownika niebędącego właścicielem,
+ * - brak wywołania aktualizacji dokumentu (mockUpdate) przy odrzuconej edycji,
+ * - brak wywołania rewalidacji ścieżki projektu (mockRevalidate) przy odrzuconej edycji.
+ */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest } from "next/server";
 

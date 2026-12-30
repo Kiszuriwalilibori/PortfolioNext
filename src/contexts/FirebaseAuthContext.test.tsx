@@ -1,3 +1,8 @@
+/*
+ * Testy sprawdzają:
+ * - subskrypcja do zmiany stanu autoryzacji jest wywoływana dokładnie raz, nawet przy ponownym renderowaniu,
+ * - obsługa błędu nasłuchiwacza autoryzacji (wyświetlanie komunikatu błędu w konsoli).
+ */
 import React from "react";
 import { render } from "@testing-library/react";
 import { FirebaseAuthContextProvider } from "./FirebaseAuthContext";

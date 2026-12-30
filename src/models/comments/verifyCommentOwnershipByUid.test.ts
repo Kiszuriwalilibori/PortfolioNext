@@ -1,3 +1,9 @@
+/*
+ * Testy sprawdzają:
+ * - właściciel komentarza może modyfikować swój komentarz (brak rzucenia błędu dla zgodnych UID),
+ * - inny użytkownik jest odrzucany (wyrzucenie błędu dla niezgodnych UID),
+ * - starszy komentarz bez właściciela jest odrzucany (wyrzucenie błędu dla undefined UID).
+ */
 import { describe, it, expect } from "vitest";
 import { verifyCommentOwnershipByUid } from "./verifyCommentOwnerhipByUid";
 
