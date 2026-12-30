@@ -356,14 +356,14 @@ section h1 {
     color: inherit;
 
     // tablet and below (< 1000px)
-    @media (max-width: 999px) {
+    @media (max-width: 991px) {
         font-size: 28px;
         padding-bottom: 30px;
         padding-top: 30px;
     }
 
-    // mobile and phablet (< 550px)
-    @media (max-width: 549px) {
+    // mobile and phablet (< 576px)
+    @media (max-width: 576px) {
         font-size: 22px;
         padding-bottom: 20px;
         padding-top: 20px;

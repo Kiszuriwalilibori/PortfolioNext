@@ -375,7 +375,7 @@ section h1 {
   padding-top: 45px;
   color: inherit;
 }
-@media (max-width: 999px) {
+@media (max-width: 991px) {
   article h1,
   aside h1,
   nav h1,
@@ -385,7 +385,7 @@ section h1 {
     padding-top: 30px;
   }
 }
-@media (max-width: 549px) {
+@media (max-width: 576px) {
   article h1,
   aside h1,
   nav h1,
@@ -770,7 +770,7 @@ section h1 {
   padding-top: 45px;
   color: inherit;
 }
-@media (max-width: 999px) {
+@media (max-width: 991px) {
   article h1,
   aside h1,
   nav h1,
@@ -780,7 +780,7 @@ section h1 {
     padding-top: 30px;
   }
 }
-@media (max-width: 549px) {
+@media (max-width: 576px) {
   article h1,
   aside h1,
   nav h1,

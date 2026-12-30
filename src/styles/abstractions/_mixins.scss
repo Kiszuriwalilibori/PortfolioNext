@@ -33,11 +33,11 @@
     }
 } /* tenze mixin dubluje klasę self-centred a właściwie ona jego*/
 
-@mixin media-sm {
-    @media (min-width: 1024px) {
-        @content;
-    }
-}
+// @mixin media-sm {
+//     @media (min-width: 1024px) {
+//         @content;
+//     }
+// }
 
 @mixin clearfix() {
     &::after {
@@ -95,7 +95,12 @@
 }
 
 @mixin box-shadow--basic {
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12), 0 2px 2px rgba(0, 0, 0, 0.12), 0 4px 4px rgba(0, 0, 0, 0.12), 0 8px 8px rgba(0, 0, 0, 0.12), 0 16px 16px rgba(0, 0, 0, 0.12);
+    box-shadow:
+        0 1px 1px rgba(0, 0, 0, 0.12),
+        0 2px 2px rgba(0, 0, 0, 0.12),
+        0 4px 4px rgba(0, 0, 0, 0.12),
+        0 8px 8px rgba(0, 0, 0, 0.12),
+        0 16px 16px rgba(0, 0, 0, 0.12);
 }
 
 @mixin project-screen {
@@ -114,5 +119,8 @@
 @mixin rounded-shadowed-box {
     transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
     border-radius: 4px;
-    box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+    box-shadow:
+        0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+        0px 2px 2px 0px rgba(0, 0, 0, 0.14),
+        0px 1px 5px 0px rgba(0, 0, 0, 0.12);
 }
