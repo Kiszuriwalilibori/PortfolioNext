@@ -7,7 +7,7 @@
 }
 
 body {
-    font-family: $font-open-sans;
+    font-family: $font-noto-sans;
     margin: 0;
     font-size: 16px;
     line-height: 1.4321;
@@ -34,10 +34,17 @@ a {
     @extend full-screen !optional;
 }
 
+// main {
+//     @extend full-screen !optional;
+
+// }
 main {
     @extend full-screen !optional;
-}
 
+    &:focus {
+        outline: none;
+    }
+}
 *:focus {
     outline: 3px solid #036397;
     outline-offset: 2px;

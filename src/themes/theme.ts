@@ -146,7 +146,7 @@ theme = createTheme(theme, {
             textTransform: "uppercase",
             letterSpacing: "0.6px",
             lineHeight: "32px",
-            "@media (max-width:767px)": {
+            [theme.breakpoints.down("md")]: {
                 fontWeight: theme.typography.fontWeightBold,
             },
             [theme.breakpoints.down("sm")]: {
@@ -164,7 +164,7 @@ theme = createTheme(theme, {
             textTransform: "uppercase",
             letterSpacing: "1px",
             lineHeight: "32px",
-            "@media (max-width:767px)": {
+            [theme.breakpoints.down("md")]: {
                 fontWeight: theme.typography.fontWeightBold,
                 position: "relative",
                 top: "24px",

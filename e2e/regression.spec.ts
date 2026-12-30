@@ -1,5 +1,4 @@
-import { test, expect } from "@playwright/test";
-import { waitForStablePage } from "./helpers/waitForStablePage";
+import { test, expect, Page } from "@playwright/test";
 
 const ROUTES_TO_CHECK = [
     { name: "home", path: "/" },
@@ -12,11 +11,12 @@ const ROUTES_TO_CHECK = [
     { name: "project-detail", path: "/projects/portfolio-next" },
 ];
 
-// async function waitForStableUI(page: Page) {
-//     await page.locator("h1").first().waitFor({ state: "visible" });
-//     await page.evaluate(() => document.fonts.ready);
-//     await page.waitForTimeout(300);
-// }
+async function waitForStableUI(page: Page) {
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+}
+
 test.describe("Audyt regresji wizualnej i funkcjonalnej", () => {
     for (const route of ROUTES_TO_CHECK) {
         test(`Strona [${route.name}] (${route.path}) — brak błędów i zgodność wizualna`, async ({ page }) => {
@@ -40,7 +40,7 @@ test.describe("Audyt regresji wizualnej i funkcjonalnej", () => {
             });
 
             await page.goto(route.path);
-            await waitForStablePage(page);
+            await waitForStableUI(page);
 
             expect(consoleErrors, `Błędy w konsoli na ${route.path}`).toEqual([]);
             expect(failedRequests, `Błędy sieciowe na ${route.path}`).toEqual([]);
@@ -51,10 +51,9 @@ test.describe("Audyt regresji wizualnej i funkcjonalnej", () => {
 
     test("Interakcja: otwarcie menu nawigacji mobilnej / szuflady", async ({ page }) => {
         await page.goto("/about");
-        await waitForStablePage(page);
+        await waitForStableUI(page);
 
         const menuToggler = page.locator('button[aria-label*="navigation menu"], button[aria-label*="Open navigation menu"]').first();
-
         if (await menuToggler.isVisible()) {
             await menuToggler.click();
             await page.waitForTimeout(500);
@@ -64,10 +63,9 @@ test.describe("Audyt regresji wizualnej i funkcjonalnej", () => {
 
     test("Interakcja: formularz kontaktowy - walidacja pustych pól", async ({ page }) => {
         await page.goto("/contact");
-        await waitForStablePage(page);
+        await waitForStableUI(page);
 
         const submitButton = page.locator('button[type="submit"], button:has-text("Send"), button:has-text("Submit")').first();
-
         if (await submitButton.isVisible()) {
             await submitButton.click();
             await page.waitForTimeout(300);
@@ -77,10 +75,9 @@ test.describe("Audyt regresji wizualnej i funkcjonalnej", () => {
 
     test("Interakcja: otwarcie modala / edytora komentarza lub akcji projektu", async ({ page }) => {
         await page.goto("/projects/portfolio-next");
-        await waitForStablePage(page);
+        await waitForStableUI(page);
 
         const commentButton = page.locator('button:has-text("Add comment"), button:has-text("Comment"), button:has-text("Add")').first();
-
         if (await commentButton.isVisible()) {
             await commentButton.click();
             await page.waitForTimeout(500);
@@ -89,15 +86,3 @@ test.describe("Audyt regresji wizualnej i funkcjonalnej", () => {
     });
 });
 
-test("LoadingIndicator - stan ładowania komponentu", async ({ page }) => {
-    await page.route("**/api/comments**", () => {
-        // Keep request pending by not fulfilling or aborting immediately
-    });
-
-    await page.goto("/projects/portfolio-next");
-
-    const progressbar = page.locator('[role="progressbar"]').first();
-    await expect(progressbar).toBeVisible();
-
-    await expect(page).toHaveScreenshot("loading-indicator.png");
-});

@@ -1,14 +1,12 @@
+import { design } from "@/themes/design";
 import Head from "next/head";
 
 export default function About() {
     return (
         <>
-            {/* <Head>
-                <link rel="preload" as="image" href="/mobile-backgrounds/aboutme.webp" type="image/webp" />
-            </Head> */}
             <Head>
-                <link rel="preload" as="image" href="/mobile-backgrounds/aboutme.webp" media="(max-width: 767px)" type="image/webp" fetchPriority="high" />
-                <link rel="preload" as="image" href="/backgrounds/aboutme.webp" media="(min-width: 768px)" type="image/webp" fetchPriority="high" />
+                <link rel="preload" as="image" href="/mobile-backgrounds/aboutme.webp" media={`(max-width: ${design.breakpoints.values.md - 1}px)`} type="image/webp" fetchPriority="high" />
+                <link rel="preload" as="image" href="/backgrounds/aboutme.webp" media={`(min-width: ${design.breakpoints.values.md}px)`} type="image/webp" fetchPriority="high" />
             </Head>
             <section className="aboutme">
                 <div className="leading-image-mobile leading-image-mobile--about" />

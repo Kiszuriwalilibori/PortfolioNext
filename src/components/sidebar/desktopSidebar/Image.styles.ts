@@ -1,19 +1,20 @@
+import { design } from "@/themes/design";
+
 export const imageContainerSx = {
     display: "block",
     width: 130,
     height: 130,
     marginBottom: 2,
 
-    "@media (min-width: 768px) and (max-width: 990px)": {
+    [`@media (min-width: ${design.breakpoints.values.md}px) and (max-width: ${design.breakpoints.values.lg - 1}px)`]: {
         width: 140,
         height: 140,
     },
 
-    "@media (min-width: 991px)": {
+    [`@media (min-width: ${design.breakpoints.values.lg}px)`]: {
         width: 150,
         height: 150,
     },
-
     "& img": {
         display: "block",
         width: "100%",
