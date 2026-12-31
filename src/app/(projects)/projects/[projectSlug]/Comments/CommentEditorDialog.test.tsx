@@ -8,7 +8,7 @@
  * - przywrócenie fokusu na przycisk otwierający po zamknięciu.
  */
 import React, { useState } from "react";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import CommentEditorDialog from "./CommentEditorDialog";
@@ -103,8 +103,9 @@ describe("CommentEditorDialog", () => {
         const dialog = screen.getByRole("dialog");
         const textarea = within(dialog).getByRole("textbox");
 
-        await user.clear(textarea);
-        await user.type(textarea, "Modified comment");
+        fireEvent.change(textarea, {
+            target: { value: "Modified comment" },
+        });
 
         await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
 
